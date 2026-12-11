@@ -19,4 +19,6 @@ npm run dev
 
 El script utiliza la carpeta extraída en el directorio padre y crea derivados WebP locales. Los originales permanecen en su ubicación. Para probar el resultado de producción usa `npm run build` y `node serve.mjs`. Consulta [arquitectura y trazabilidad](docs/V3.md) y [recursos visuales](ASSETS.md).
 
+Para publicar, usa un checkout limpio desde GitHub. Si generaste las fotos locales, Next.js puede copiarlas al `out/` de tu computadora aunque ninguna página de la compilación las referencie. Ese directorio es solo para revisión local.
+
 `npm test` usa Chrome instalado. `npm run typecheck` y `npm run format:check` verifican tipos y formato. La integración con GitHub y Vercel debe hacerse en un proyecto independiente con acceso controlado.
