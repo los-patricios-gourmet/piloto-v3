@@ -1,17 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { priceText, type Item, type Market } from "@/data/commerce";
 import { Visual, type Photo } from "@/components/visual";
 
 export function Opening({ logo }: { logo: string }) {
   const [visible, setVisible] = useState(false);
+  const started = useRef(false);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     try {
-      if (sessionStorage.getItem("lpg-opening")) return;
+      if (!started.current && sessionStorage.getItem("lpg-opening")) return;
       sessionStorage.setItem("lpg-opening", "1");
+      started.current = true;
     } catch {
       return;
     }
