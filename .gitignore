@@ -5,3 +5,8 @@ out/
 *.tsbuildinfo
 *.log
 .taste-skill/
+/public/client-local/
+.vercel/
+.env*
+test-results/
+playwright-report/
