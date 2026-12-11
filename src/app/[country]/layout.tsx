@@ -1,11 +1,12 @@
 import { notFound } from "next/navigation";
-import { StoreFooter, StoreHeader } from "@/components/store-header";
-import { Country, isCountry } from "@/data/markets";
-
+import { isMarket } from "@/data/commerce";
+import { logoAsset } from "@/components/photograph";
+import { Navigation, Footer } from "@/features/v3/navigation";
 export function generateStaticParams() {
   return [{ country: "pe" }, { country: "cl" }];
 }
-export default async function CountryLayout({
+export const dynamicParams = false;
+export default async function MarketLayout({
   children,
   params,
 }: {
@@ -13,12 +14,13 @@ export default async function CountryLayout({
   params: Promise<{ country: string }>;
 }) {
   const { country } = await params;
-  if (!isCountry(country)) notFound();
+  if (!isMarket(country)) notFound();
+  const logo = logoAsset();
   return (
     <>
-      <StoreHeader country={country as Country} />
-      {children}
-      <StoreFooter country={country as Country} />
+      <Navigation market={country} logo={logo} />
+      <div id="contenido">{children}</div>
+      <Footer market={country} logo={logo} />
     </>
   );
 }

@@ -1,15 +1,12 @@
 import { notFound } from "next/navigation";
-import { CartClient } from "@/features/cart/cart-client";
-import { isCountry } from "@/data/markets";
-export function generateStaticParams() {
-  return [{ country: "pe" }, { country: "cl" }];
-}
-export default async function CartPage({
+import { isMarket } from "@/data/commerce";
+import { CartPage } from "@/features/v3/booking";
+export default async function Page({
   params,
 }: {
   params: Promise<{ country: string }>;
 }) {
   const { country } = await params;
-  if (!isCountry(country)) notFound();
-  return <CartClient country={country} />;
+  if (!isMarket(country)) notFound();
+  return <CartPage market={country} />;
 }

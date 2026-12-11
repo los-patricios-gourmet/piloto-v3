@@ -1,21 +1,31 @@
 import type { Metadata } from "next";
-import { CartProvider } from "@/features/cart/cart-context";
-import "./globals.css";
-import "./v2.css";
-
+import { logoAsset } from "@/components/photograph";
+import { BasketProvider } from "@/features/v3/basket";
+import { Opening } from "@/features/v3/entrance";
+import "./v3.css";
 export const metadata: Metadata = {
-  title: "Los Patricios Gourmet · Piloto v2",
+  title: {
+    default: "Los Patricios Gourmet",
+    template: "%s | Los Patricios Gourmet",
+  },
   description:
-    "Experiencia piloto de Los Patricios Gourmet para Perú y Chile. Fotografías y precios de muestra; sin compras reales.",
+    "Caviar Uraqi, foie gras y especialidades gourmet para Perú y Chile.",
 };
-
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="es">
       <body>
-        <CartProvider>{children}</CartProvider>
+        <a href="#contenido" className="skip">
+          Saltar al contenido
+        </a>
+        <BasketProvider>
+          <Opening logo={logoAsset()} />
+          {children}
+        </BasketProvider>
       </body>
     </html>
   );

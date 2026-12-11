@@ -1,15 +1,22 @@
 import { notFound } from "next/navigation";
-import { CatalogClient } from "@/features/catalog/catalog-client";
-import { isCountry } from "@/data/markets";
-export function generateStaticParams() {
-  return [{ country: "pe" }, { country: "cl" }];
-}
-export default async function CatalogPage({
+import { assortment, isMarket } from "@/data/commerce";
+import { photo } from "@/components/photograph";
+import { Catalogue } from "@/features/v3/shop";
+export const metadata = { title: "Catálogo" };
+export default async function Page({
   params,
 }: {
   params: Promise<{ country: string }>;
 }) {
   const { country } = await params;
-  if (!isCountry(country)) notFound();
-  return <CatalogClient country={country} />;
+  if (!isMarket(country)) notFound();
+  return (
+    <Catalogue
+      market={country}
+      cards={assortment(country).map((item) => ({
+        item,
+        image: photo(item.img),
+      }))}
+    />
+  );
 }

@@ -1,0 +1,533 @@
+{
+  "products": [
+    {
+      "id": "caviar",
+      "name": "Caviar",
+      "brand": "Uraqi",
+      "category": "Caviar",
+      "countries": ["Chile", "Perú"],
+      "img": "caviar-lata",
+      "desc": "El detalle que transforma un aperitivo.",
+      "detail": "Caviar de la marca Uraqi para aperitivos, degustaciones y ocasiones especiales. Consulta presentaciones y disponibilidad con el equipo comercial.",
+      "use": "Sírvelo con blinis, crème fraîche o una base suave que permita apreciar su sabor."
+    },
+    {
+      "id": "foie",
+      "name": "Foie gras entero crudo",
+      "category": "Foie gras",
+      "countries": ["Chile", "Perú"],
+      "img": "foie-entero",
+      "desc": "Un clásico de la cocina gourmet.",
+      "detail": "Foie gras para preparar entradas y terrinas en casa. En Chile, la selección importada incluye grados A y B. Consulta formato y disponibilidad.",
+      "use": "Una propuesta para terrinas, entradas y preparaciones de autor."
+    },
+    {
+      "id": "magret",
+      "name": "Magret de pato",
+      "category": "Pato",
+      "countries": ["Chile"],
+      "img": "magret",
+      "desc": "Textura y sabor para una mesa especial.",
+      "detail": "Magret Orvia de doble lóbulo, incluido en la selección de importación para Chile. Consulta el peso y las presentaciones disponibles.",
+      "use": "Combina con purés suaves, frutas y una salsa de notas ácidas."
+    },
+    {
+      "id": "pato",
+      "name": "Pato entero",
+      "category": "Pato",
+      "countries": ["Chile"],
+      "img": "pato-entero",
+      "desc": "Para cocinar y compartir.",
+      "detail": "Pato entero Orvia de la selección importada para Chile. La imagen es una referencia de la categoría de pato. Consulta el peso aproximado por pieza.",
+      "use": "Una opción para una preparación al horno y una mesa compartida."
+    },
+    {
+      "id": "torchon",
+      "name": "Torchon de foie gras",
+      "category": "Foie gras",
+      "countries": ["Chile"],
+      "img": "torchon",
+      "desc": "Presentación de 250 g.",
+      "detail": "Torchon de foie gras en presentación de 250 g. Consulta el precio por paquete. Fotografía de presentación suministrada para este producto.",
+      "use": "Acompaña con pan tostado, brioche y una pequeña porción de compota."
+    },
+    {
+      "id": "confit",
+      "name": "Confit de pato",
+      "category": "Pato",
+      "countries": ["Chile"],
+      "img": "confit-plato",
+      "desc": "Piernas de pato confitadas.",
+      "detail": "Piernas de pato confitadas. Fotografía gastronómica ilustrativa.",
+      "use": "Combina con papas, hojas verdes y un acompañamiento de fruta."
+    },
+    {
+      "id": "ahumado",
+      "name": "Magret ahumado",
+      "category": "Pato",
+      "countries": ["Chile"],
+      "img": "magret-dorado",
+      "desc": "Un toque especial en cada bocado.",
+      "detail": "Magret de pato ahumado de la selección importada. Consulta peso y formato. La fotografía es una referencia de categoría.",
+      "use": "Para aperitivos, ensaladas y tablas gourmet."
+    },
+    {
+      "id": "pollo",
+      "name": "Piernitas de pollo ABF",
+      "category": "Pollo",
+      "countries": ["Chile"],
+      "img": "piernas-pollo",
+      "desc": "Parte de nuestra selección importada.",
+      "detail": "ABF viene de antibiotic-free. En este pollo, la denominación se refiere a la crianza sin administrar antibióticos. Fotografía referencial del corte.",
+      "use": "Sírvelas al horno con papas o verduras."
+    },
+    {
+      "id": "escalopas",
+      "name": "Escalopas de foie gras",
+      "category": "Foie gras",
+      "countries": ["Chile", "Perú"],
+      "img": "foie",
+      "desc": "Una presentación para crear.",
+      "detail": "Cortes individuales de foie gras para dorar y servir como entrada.",
+      "use": "Acompaña con frutas, purés y una salsa de notas ácidas."
+    },
+    {
+      "id": "wagyu",
+      "name": "Wagyu",
+      "category": "Carnes",
+      "countries": ["Perú"],
+      "img": "wagyu",
+      "desc": "Una selección para amantes de la carne.",
+      "detail": "Carne Wagyu en el catálogo de Perú. Consulta cortes, origen y disponibilidad con el equipo. La imagen es ilustrativa y no define la graduación del producto.",
+      "use": "Elige el corte según tu preparación y la cantidad de comensales."
+    },
+    {
+      "id": "angus",
+      "name": "Angus",
+      "category": "Carnes",
+      "countries": ["Perú"],
+      "img": "angus",
+      "desc": "Cortes para tu próxima mesa.",
+      "detail": "Carne Angus para Perú. Consulta los cortes y presentaciones de la selección local. Fotografía de referencia.",
+      "use": "Para parrilla, plancha o una carta de carnes."
+    },
+    {
+      "id": "fresca",
+      "name": "Trufa fresca",
+      "category": "Trufas",
+      "countries": ["Perú"],
+      "img": "trufa",
+      "desc": "El carácter de cada temporada.",
+      "detail": "Trufa fresca para Perú, sujeta a temporada y disponibilidad. Consulta variedad y cantidades.",
+      "use": "Láminas sobre pastas, huevos, risottos y preparaciones de sabor delicado."
+    },
+    {
+      "id": "accesorios-caviar",
+      "name": "Accesorios para caviar",
+      "category": "Accesorios",
+      "countries": ["Chile"],
+      "img": "cucharitas-nacar",
+      "desc": "Cucharitas de nácar, abridor dorado y set.",
+      "detail": "La cucharita de nácar se usa para servir y degustar el caviar. El abridor dorado facilita la apertura de la lata.",
+      "use": "El set incluye dos cucharitas de nácar y un abridor dorado."
+    },
+    {
+      "id": "congelada",
+      "name": "Trufa congelada",
+      "category": "Trufas",
+      "countries": ["Perú"],
+      "img": "trufa-congelada",
+      "desc": "Un ingrediente para explorar.",
+      "detail": "Trufa congelada en el catálogo de Perú. Consulta variedad, formato y disponibilidad.",
+      "use": "Para salsas y preparaciones donde incorporar su aroma."
+    }
+  ],
+  "catalogOrder": [
+    "magret",
+    "pato",
+    "confit",
+    "ahumado",
+    "pollo",
+    "foie",
+    "escalopas",
+    "torchon",
+    "wagyu",
+    "angus",
+    "fresca",
+    "congelada",
+    "caviar",
+    "accesorios-caviar"
+  ],
+  "chileRetailOffers": {
+    "foie": [
+      {
+        "key": "entero",
+        "label": "Entero · 1 unidad (aprox. 850 g)",
+        "price": 95000
+      },
+      {
+        "key": "mitad",
+        "label": "Medio lóbulo (aprox. 450 g)",
+        "price": 55000
+      }
+    ],
+    "escalopas": [
+      {
+        "label": "4 escalopas (aprox. 55 g cada una)",
+        "price": 30000
+      }
+    ],
+    "confit": [
+      {
+        "label": "2 piezas",
+        "price": 18900
+      }
+    ],
+    "magret": [
+      {
+        "label": "1 pieza (aprox. 400 g)",
+        "price": 18900
+      }
+    ],
+    "pollo": [
+      {
+        "label": "6 piezas",
+        "price": 3900
+      }
+    ],
+    "pato": [
+      {
+        "label": "1 pato entero",
+        "price": 45900
+      }
+    ],
+    "ahumado": [
+      {
+        "label": "1 pieza",
+        "price": 29000
+      }
+    ],
+    "caviar": [
+      {
+        "key": "15",
+        "label": "Lata de 15 g",
+        "price": 31000
+      },
+      {
+        "key": "30",
+        "label": "Lata de 30 g",
+        "price": 60000
+      },
+      {
+        "key": "50",
+        "label": "Lata de 50 g",
+        "price": 90000
+      }
+    ],
+    "accesorios-caviar": [
+      {
+        "key": "cucharita",
+        "label": "1 cucharita de nácar",
+        "price": 1590
+      },
+      {
+        "key": "abridor",
+        "label": "1 abridor dorado",
+        "price": 1890
+      },
+      {
+        "key": "set",
+        "label": "Set de 2 cucharitas de nácar y 1 abridor dorado",
+        "price": 4500
+      }
+    ]
+  },
+  "carouselIds": {
+    "Chile": [
+      "magret",
+      "pato",
+      "confit",
+      "ahumado",
+      "foie",
+      "torchon",
+      "caviar"
+    ],
+    "Perú": [
+      "caviar",
+      "foie",
+      "escalopas",
+      "wagyu",
+      "angus",
+      "fresca",
+      "congelada"
+    ]
+  },
+  "carouselVisuals": {
+    "Chile": {
+      "magret": {
+        "image": "persona-degustando",
+        "alt": "Persona degustando un bocado, fotografía suministrada",
+        "position": "center 48%"
+      },
+      "pato": {
+        "image": "pato-entero",
+        "alt": "Pato entero crudo con ingredientes",
+        "position": "center center"
+      },
+      "confit": {
+        "image": "confit-plato",
+        "alt": "Confit de pato servido con salsa",
+        "position": "center center"
+      },
+      "ahumado": {
+        "image": "magret-dorado",
+        "alt": "Magret ahumado, fotografía seleccionada para el producto",
+        "position": "center center"
+      },
+      "torchon": {
+        "image": "torchon-mesa",
+        "alt": "Torchon de foie gras con pan y compota",
+        "position": "center center"
+      },
+      "caviar": {
+        "image": "caviar-lata",
+        "alt": "Caviar servido en lata sobre hielo",
+        "position": "center center"
+      }
+    },
+    "Perú": {
+      "caviar": {
+        "image": "chica-caviar",
+        "alt": "Mujer degustando caviar, fotografía suministrada",
+        "position": "center center",
+        "fit": "contain"
+      },
+      "fresca": {
+        "image": "trufa-pasta",
+        "alt": "Trufa negra con pasta",
+        "position": "center center"
+      },
+      "congelada": {
+        "image": "trufa-congelada",
+        "alt": "Trufas congeladas enteras",
+        "position": "center center"
+      }
+    }
+  },
+  "contactNumbers": {
+    "Chile": "+56 9 7766 1627",
+    "Perú": "+51 908 851 249"
+  },
+  "gourmetGuides": {
+    "magret": {
+      "portions": [60, 100, 180],
+      "dish": "Magret con compota de frutos rojos y puré de camote.",
+      "sides": "Papas, manzana y una ensalada de hojas verdes.",
+      "basis": "Peso crudo del magret."
+    },
+    "pato": {
+      "portions": [120, 180, 300],
+      "dish": "Pato al horno para compartir con verduras asadas.",
+      "sides": "Papas, cítricos y una salsa de fruta.",
+      "basis": "Peso crudo con hueso. Ajusta la cantidad al rendimiento de la pieza."
+    },
+    "confit": {
+      "portions": [80, 140, 220],
+      "dish": "Confit de pato con papas y hojas verdes.",
+      "sides": "Manzana, papas y un aliño de mostaza suave.",
+      "basis": "Peso orientativo de la pieza con hueso. Confirma el peso por unidad."
+    },
+    "ahumado": {
+      "portions": [30, 50, 80],
+      "dish": "Ensalada con magret ahumado, hojas y fruta.",
+      "sides": "Pan tostado, pera o higos.",
+      "basis": "Cantidad del magret como ingrediente del plato."
+    },
+    "pollo": {
+      "portions": [120, 180, 300],
+      "dish": "Piernitas de pollo con papas y verduras al horno.",
+      "sides": "Ensalada fresca y una salsa suave.",
+      "basis": "Peso crudo con hueso. Ajusta según el tamaño de las piezas."
+    },
+    "foie": {
+      "portions": [40, 60, 80],
+      "dish": "Foie gras cocinado con manzana y una base de brioche.",
+      "sides": "Compota de fruta y pan ligeramente tostado.",
+      "basis": "Peso crudo del foie gras. Es un ingrediente para cocinar antes de servir."
+    },
+    "escalopas": {
+      "portions": [40, 60, 80],
+      "dish": "Escalopas de foie gras con manzana y puré suave.",
+      "sides": "Frutas y una guarnición de sabor delicado.",
+      "basis": "Peso del foie gras antes de cocinar."
+    },
+    "torchon": {
+      "portions": [20, 40, 50],
+      "dish": "Torchon con brioche y compota de manzana.",
+      "sides": "Higos, manzana y pan tostado.",
+      "basis": "Torchon listo para servir. Se calcula en paquetes de 250 g."
+    },
+    "wagyu": {
+      "portions": [70, 120, 200],
+      "dish": "Wagyu con ensalada de hojas y cítricos.",
+      "sides": "Verduras asadas y papas.",
+      "basis": "Peso crudo del corte. Ajusta según corte, grasa y guarniciones."
+    },
+    "angus": {
+      "portions": [80, 120, 200],
+      "dish": "Angus a la parrilla con verduras.",
+      "sides": "Papas y ensalada fresca.",
+      "basis": "Peso crudo del corte."
+    },
+    "fresca": {
+      "portions": [3, 5, 5],
+      "dish": "Pasta o risotto con trufa.",
+      "sides": "Mantequilla, papas o huevos en preparaciones suaves.",
+      "basis": "Trufa como ingrediente aromático. La variedad y la intensidad pueden cambiar la cantidad."
+    },
+    "congelada": {
+      "portions": [3, 5, 5],
+      "dish": "Pasta con salsa de trufa.",
+      "sides": "Papas, arroz o una base de mantequilla.",
+      "basis": "Trufa como ingrediente aromático. Sigue las indicaciones de su formato."
+    },
+    "caviar": {
+      "portions": [5, 10, 10],
+      "dish": "Blinis con crème fraîche y caviar Uraqi.",
+      "sides": "Papas cocidas, blinis y una base suave.",
+      "basis": "Caviar servido en bocados o como acompañamiento, incluso si elegiste plato principal."
+    }
+  },
+  "causeOptions": {
+    "Perú": [
+      {
+        "name": "Kusi · Unión Bíblica",
+        "description": "Proyecto de apoyo a niños y comunidades en Perú.",
+        "url": "https://kusiperu.org/",
+        "note": "Su web indica cómo donar mediante Scripture Union y señala identificar el aporte como KUSI."
+      },
+      {
+        "name": "Aldeas Infantiles SOS Perú",
+        "description": "Cuidado y protección de niños, niñas y familias.",
+        "url": "https://www.aldeasinfantiles.org.pe/contacto",
+        "note": "Consulta las formas de ayudar en su sección de atención al donante."
+      }
+    ],
+    "Chile": [
+      {
+        "name": "Fundación Mi Casa",
+        "description": "Organización dedicada a la infancia y al acompañamiento de familias.",
+        "url": "https://fundacionmicasa.cl/donaciones-2/",
+        "note": "Conoce sus modalidades de aporte en la página oficial de donaciones."
+      }
+    ]
+  },
+  "recipeLibrary": [
+    {
+      "id": "magret-frutos",
+      "title": "Magret con compota de frutos rojos",
+      "image": "magret-plato",
+      "imageAlt": "Magret servido en rodajas, fotografía de referencia",
+      "countries": ["Chile"],
+      "description": "Notas frutales y una guarnición suave para una mesa especial.",
+      "ingredients": [
+        "Magret de pato",
+        "Frutos rojos",
+        "Jugo de naranja",
+        "Una cucharadita de azúcar, opcional",
+        "Puré de papas o de camote",
+        "Sal y pimienta"
+      ],
+      "steps": [
+        "Cocina los frutos rojos con un poco de jugo de naranja hasta obtener una compota. Ajusta el dulzor a tu gusto.",
+        "Salpimienta el magret. Cocínalo en una sartén, comenzando por el lado de la piel, y completa la cocción según el tamaño de la pieza y las indicaciones del producto.",
+        "Deja reposar, corta y sirve con el puré y una pequeña porción de compota."
+      ],
+      "tip": "Una ensalada de hojas verdes aporta frescura y equilibra la intensidad del pato."
+    },
+    {
+      "id": "torchon-brioche",
+      "title": "Torchon, brioche y compota de manzana",
+      "image": "torchon-mesa",
+      "imageAlt": "Foie gras, pan y compota, sugerencia de presentación",
+      "countries": ["Chile"],
+      "description": "Una propuesta sencilla para servir en un aperitivo.",
+      "ingredients": [
+        "Torchon de foie gras listo para servir",
+        "Pan brioche",
+        "Manzana",
+        "Jugo de limón",
+        "Una pizca de sal en escamas, opcional"
+      ],
+      "steps": [
+        "Corta la manzana en cubos y cocínala con unas gotas de limón y un poco de agua hasta que esté suave. Deja enfriar.",
+        "Tuesta ligeramente el brioche y corta el torchon siguiendo las indicaciones de su presentación.",
+        "Sirve el torchon sobre el brioche con una pequeña cantidad de compota y, si te gusta, sal en escamas."
+      ],
+      "tip": "Sirve la compota aparte para que cada persona ajuste el contraste de sabores."
+    },
+    {
+      "id": "wagyu-ensalada",
+      "title": "Wagyu con ensalada de hojas y cítricos",
+      "image": "wagyu",
+      "imageAlt": "Corte de Wagyu, ingrediente de la receta",
+      "countries": ["Perú"],
+      "description": "Una guarnición fresca para acompañar tu corte favorito.",
+      "ingredients": [
+        "Un corte de Wagyu",
+        "Hojas verdes",
+        "Gajos de naranja",
+        "Aceite de oliva",
+        "Jugo de limón",
+        "Sal y pimienta"
+      ],
+      "steps": [
+        "Mezcla las hojas con gajos de naranja. Prepara una vinagreta con aceite de oliva, limón y sal.",
+        "Cocina el corte de Wagyu con la técnica y las indicaciones adecuadas a su grosor y presentación.",
+        "Deja reposar la carne, corta y acompaña con la ensalada aliñada al momento."
+      ],
+      "tip": "Mantén la guarnición sencilla para dar protagonismo a la carne."
+    },
+    {
+      "id": "trufa-pasta",
+      "title": "Pasta con mantequilla y trufa",
+      "image": "trufa-pasta",
+      "imageAlt": "Trufa negra con pasta",
+      "countries": ["Perú"],
+      "description": "Pocos ingredientes para disfrutar de un aroma especial.",
+      "ingredients": [
+        "Pasta de tu elección",
+        "Mantequilla",
+        "Trufa fresca o congelada",
+        "Sal",
+        "Agua de cocción de la pasta"
+      ],
+      "steps": [
+        "Cocina la pasta según las indicaciones del envase y reserva un poco del agua de cocción.",
+        "Mezcla la pasta con mantequilla y unas cucharadas del agua reservada hasta formar una salsa ligera.",
+        "Añade la trufa siguiendo las indicaciones de preparación de su formato, ajusta la sal y sirve."
+      ],
+      "tip": "Consulta variedad y formato de trufa para adaptar el uso y la cantidad."
+    },
+    {
+      "id": "caviar-blinis",
+      "title": "Blinis con crème fraîche y caviar Uraqi",
+      "image": "caviar-lata",
+      "imageAlt": "Caviar servido en lata",
+      "countries": ["Chile", "Perú"],
+      "description": "Un bocado delicado para empezar a compartir.",
+      "ingredients": [
+        "Caviar Uraqi",
+        "Blinis listos para servir",
+        "Crème fraîche",
+        "Cebollín fino, opcional"
+      ],
+      "steps": [
+        "Prepara los blinis según las indicaciones de su presentación y deja que pierdan el calor.",
+        "Coloca una pequeña cantidad de crème fraîche sobre cada blini.",
+        "Añade el caviar justo antes de servir. Presenta el cebollín aparte si deseas incorporarlo."
+      ],
+      "tip": "También puedes usar papas cocidas como base de un bocado."
+    }
+  ]
+}
