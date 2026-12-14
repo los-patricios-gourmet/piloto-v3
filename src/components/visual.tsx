@@ -6,6 +6,7 @@ import {
 
 export type Photo = {
   id?: string;
+  frame?: PhotoFrame;
   src: string | null;
   small?: string;
   sourceWidth?: number;
@@ -30,6 +31,7 @@ export function Visual({
 }) {
   const crop =
     frame ??
+    image.frame ??
     (context && image.id ? initialFrame(image.id, context) : undefined);
   if (!image.src)
     return (

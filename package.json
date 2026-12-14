@@ -3,8 +3,8 @@
   "version": "3.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "node scripts/check-public-photos.mjs && next dev --webpack",
+    "build": "node scripts/check-public-photos.mjs && next build --webpack && node scripts/check-public-photos.mjs --export",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write src scripts tests docs playwright.config.ts package.json package-lock.json README.md ASSETS.md",
     "format:check": "prettier --check src scripts tests docs playwright.config.ts package.json package-lock.json README.md ASSETS.md",

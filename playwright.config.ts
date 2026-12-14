@@ -14,7 +14,6 @@ export default defineConfig({
       port,
     url: baseURL,
     timeout: 90000,
-    env: { LP_LOCAL_PHOTOS: "1" },
   },
   workers: 1,
 });
