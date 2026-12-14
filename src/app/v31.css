@@ -137,6 +137,7 @@ body {
   z-index: 1;
   pointer-events: none;
   background: var(--stage);
+  opacity: 0;
   animation: stage-in 0.65s var(--ease) both;
 }
 .hero-controls {
