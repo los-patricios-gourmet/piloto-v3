@@ -10,7 +10,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 import { Chapter } from "@/components/chapter";
 import { Visual, type Photo } from "@/components/visual";
-import { guideFor, suggest, type Market, type Recipe } from "@/data/commerce";
+import { guideFor, type Market, type Recipe } from "@/data/commerce";
 
 export function Counter({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -55,14 +55,13 @@ export function TablePlanner({
   ingredients: Ingredient[];
 }) {
   const [id, setId] = useState(ingredients[0].id);
-  const [guests, setGuests] = useState(4);
+  const [guestInput, setGuestInput] = useState("4");
+  const [editedGuests, setEditedGuests] = useState(false);
+  const guests = Number(guestInput);
+  const validGuests = Number.isInteger(guests) && guests >= 1 && guests <= 200;
   const [occasion, setOccasion] = useState(0);
   const grams = guideFor(id).portions[occasion];
-  const { total } = suggest(
-    { id: "orientativo", label: "", unit: "kg", price: null },
-    guests,
-    grams,
-  );
+  const total = validGuests ? guests * grams : null;
   return (
     <Chapter kind="planner" className="planner band">
       <div>
@@ -99,33 +98,48 @@ export function TablePlanner({
               type="number"
               min={1}
               max={200}
-              value={guests || ""}
-              onChange={(e) =>
-                setGuests(
-                  Math.min(
-                    200,
-                    Math.max(0, Math.floor(e.target.valueAsNumber || 0)),
-                  ),
-                )
-              }
+              value={guestInput}
+              aria-invalid={!validGuests}
+              aria-describedby={!validGuests ? "planner-error" : undefined}
+              onChange={(e) => {
+                setGuestInput(e.target.value);
+                setEditedGuests(true);
+              }}
             />
           </label>
         </div>
-        <Link
-          className="button gold"
-          href={`/${market}/asesor-gourmet?producto=${id}&ocasion=${occasion}&comensales=${guests || 4}`}
-        >
-          Continuar al asesor →
-        </Link>
+        {editedGuests && !validGuests && (
+          <p id="planner-error" className="planner-error" role="status">
+            Introduce un número entero de 1 a 200 comensales.
+          </p>
+        )}
+        {validGuests ? (
+          <Link
+            className="button gold"
+            href={`/${market}/asesor-gourmet?producto=${id}&ocasion=${occasion}&comensales=${guests}`}
+          >
+            Continuar al asesor →
+          </Link>
+        ) : (
+          <button className="button gold" disabled>
+            Continuar al asesor →
+          </button>
+        )}
       </div>
       <div className="planner-result" aria-live="polite">
         <span>Cantidad orientativa</span>
-        <strong>
-          <Counter value={total} /> <em>g</em>
-        </strong>
-        <small>
-          {guests} comensales × {grams} g por persona
-        </small>
+        {total !== null ? (
+          <>
+            <strong>
+              <Counter value={total} /> <em>g</em>
+            </strong>
+            <small>
+              {guests} comensales × {grams} g por persona
+            </small>
+          </>
+        ) : (
+          <p>Indica cuántas personas se sentarán a la mesa.</p>
+        )}
       </div>
     </Chapter>
   );

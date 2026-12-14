@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { Chapter } from "@/components/chapter";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import {
   causes,
@@ -37,6 +37,7 @@ export function Navigation({ market, logo }: { market: Market; logo: string }) {
       ? `/${other}/${section === "recetas" ? "recetas" : "catalogo"}`
       : path.replace(/^\/(pe|cl)(?=\/|$)/, `/${other}`);
   const count = lines.filter((line) => line.market === market).length;
+  const reduced = useReducedMotion();
   useEffect(() => {
     function dismiss(event: KeyboardEvent) {
       if (event.key === "Escape") {
@@ -72,12 +73,30 @@ export function Navigation({ market, logo }: { market: Market; logo: string }) {
           {marketNames[market]} <span aria-hidden="true">→</span>{" "}
           {marketNames[other]}
         </Link>
-        <button onClick={() => open(market)}>
+        <button
+          className="cart-action"
+          aria-label={`Carrito, ${count} selecciones`}
+          onClick={() => open(market)}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.7"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 8h16l-1.2 13H5.2L4 8ZM8 10V7a4 4 0 1 1 8 0v3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           Carrito{" "}
           <motion.span
             key={count}
-            initial={{ scale: 0.8 }}
-            animate={{ scale: 1 }}
+            initial={false}
+            animate={{ scale: reduced || !count ? 1 : [1, 1.27, 1] }}
+            aria-hidden="true"
           >
             {count}
           </motion.span>
@@ -132,16 +151,38 @@ export function Contact({ market }: { market: Market }) {
 export function Footer({ market, logo }: { market: Market; logo: string }) {
   return (
     <footer className="footer band">
-      <Link className="wordmark" href="/">
-        <img src={logo} alt="Los Patricios Gourmet" />
-      </Link>
-      <Contact market={market} />
-      <div>
-        <Link href={`/${market}/nosotros#solidaridad`}>
-          Iniciativas solidarias
+      <div className="footer-layout">
+        <Link className="wordmark" href={`/${market}`}>
+          <img src={logo} alt="Los Patricios Gourmet" width="245" height="87" />
         </Link>
-        <Link href="/admin-demo">Administración de demostración</Link>
+        <nav aria-label="Navegación secundaria">
+          <p className="footer-heading">Explorar</p>
+          <div className="footer-links">
+            {nav.map(([label, route]) => (
+              <Link key={route} href={`/${market}/${route}`}>
+                {label}
+              </Link>
+            ))}
+            <Link href={`/${market}/nosotros#solidaridad`}>
+              Iniciativas solidarias
+            </Link>
+            <Link href="/admin-demo">Administración — Demo</Link>
+          </div>
+        </nav>
+        <div>
+          <Link
+            className="footer-heading"
+            href={`/${market}/nosotros#contacto`}
+          >
+            Contacto
+          </Link>
+          <Contact market={market} />
+        </div>
       </div>
+      <p className="copyright">
+        © {new Date().getFullYear()} Los Patricios Gourmet. Todos los derechos
+        reservados.
+      </p>
     </footer>
   );
 }

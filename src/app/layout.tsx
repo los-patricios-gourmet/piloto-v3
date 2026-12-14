@@ -4,6 +4,7 @@ import { BasketProvider } from "@/features/v3/basket";
 import { Opening } from "@/features/v3/entrance";
 import "./v3.css";
 import "./v31.css";
+import "./v32.css";
 export const metadata: Metadata = {
   title: {
     default: "Los Patricios Gourmet",

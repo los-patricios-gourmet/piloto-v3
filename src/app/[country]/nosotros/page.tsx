@@ -35,16 +35,18 @@ export default async function Page({
           </p>
         </div>
       </Chapter>
-      <Causes market={country} />
-      <section className="band" id="contacto">
-        <h2>Contacto · {marketNames[country]}</h2>
-        <p>
-          Ana Begoña Lastra Vega · Gerenta general
-          <br />
-          Andina Gourmet SpA | Los Patricios Gourmet
-        </p>
-        <Contact market={country} />
-      </section>
+      <div className="story-followup band">
+        <Causes market={country} />
+        <section className="story-contact" id="contacto">
+          <h2>Contacto · {marketNames[country]}</h2>
+          <p>
+            Ana Begoña Lastra Vega · Gerenta general
+            <br />
+            Andina Gourmet SpA | Los Patricios Gourmet
+          </p>
+          <Contact market={country} />
+        </section>
+      </div>
     </main>
   );
 }
