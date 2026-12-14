@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   contacts,
   guideFor,
@@ -12,18 +12,45 @@ import {
   type Item,
   type Market,
 } from "@/data/commerce";
+import { Counter } from "./editorial";
 import { BasketLines, BasketSummary, resolvedLines, useBasket } from "./basket";
 
+function StepHeading({
+  step,
+  children,
+}: {
+  step: number;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (step >= 0) ref.current?.focus();
+  }, [step]);
+  return (
+    <h2 ref={ref} tabIndex={-1} className="step-heading">
+      {children}
+    </h2>
+  );
+}
 export function CartPage({ market }: { market: Market }) {
+  const { lines } = useBasket();
+  const hasItems = resolvedLines(lines, market).length > 0;
   return (
     <main className="band narrow">
       <h1>Tu carrito</h1>
       <BasketLines market={market} />
       <div className="actions">
-        <Link className="button" href={`/${market}/checkout`}>
-          Preparar solicitud
+        {hasItems && (
+          <Link className="button" href={`/${market}/checkout`}>
+            Preparar solicitud
+          </Link>
+        )}
+        <Link
+          className={hasItems ? undefined : "button"}
+          href={`/${market}/catalogo`}
+        >
+          {hasItems ? "Seguir explorando" : "Explorar catálogo"}
         </Link>
-        <Link href={`/${market}/catalogo`}>Seguir explorando</Link>
       </div>
     </main>
   );
@@ -104,7 +131,7 @@ export function Checkout({ market }: { market: Market }) {
                 >
                   {step === 0 && (
                     <>
-                      <h2>Tus datos</h2>
+                      <StepHeading step={step - 1}>Tus datos</StepHeading>
                       <label>
                         Nombre
                         <input
@@ -143,7 +170,7 @@ export function Checkout({ market }: { market: Market }) {
                   )}
                   {step === 1 && (
                     <>
-                      <h2>Entrega</h2>
+                      <StepHeading step={step}>Entrega</StepHeading>
                       <label>
                         Dirección o información de entrega
                         <textarea
@@ -173,7 +200,7 @@ export function Checkout({ market }: { market: Market }) {
                   )}
                   {step === 2 && (
                     <>
-                      <h2>Revisa tu selección</h2>
+                      <StepHeading step={step}>Revisa tu selección</StepHeading>
                       <ul>
                         {entries.map((line) => (
                           <li key={line.id + line.offer}>
@@ -210,7 +237,7 @@ export function Checkout({ market }: { market: Market }) {
                 </form>
               ) : (
                 <div className="notice" role="status">
-                  <h2>Solicitud preparada</h2>
+                  <StepHeading step={step}>Solicitud preparada</StepHeading>
                   <p>
                     Revisa y envía el mensaje desde WhatsApp o tu aplicación de
                     correo. El equipo confirmará precios, disponibilidad y
@@ -265,10 +292,17 @@ export function Advisor({ market, items }: { market: Market; items: Item[] }) {
   const offer = item.offers[variant] ?? item.offers[0];
   const calculation = suggest(offer, guests, grams);
   useEffect(() => {
-    const id = new URLSearchParams(location.search).get("producto");
+    const params = new URLSearchParams(location.search);
+    const id = params.get("producto");
     if (id && items.some((item) => item.id === id)) {
+      const role = Number(params.get("ocasion"));
+      const occasion = [0, 1, 2].includes(role) ? role : 0;
+      const guests = Number(params.get("comensales"));
       setId(id);
-      setGrams(guideFor(id).portions[0]);
+      setOccasion(occasion);
+      if (Number.isInteger(guests) && guests >= 1 && guests <= 200)
+        setGuests(guests);
+      setGrams(guideFor(id).portions[occasion]);
     }
   }, [items]);
   function choose(id: string, occasion: number) {
@@ -301,6 +335,15 @@ export function Advisor({ market, items }: { market: Market; items: Item[] }) {
             exit={{ opacity: 0, x: -10 }}
             transition={{ duration: 0.2 }}
           >
+            <StepHeading step={step - 1}>
+              {
+                [
+                  "Elige un ingrediente",
+                  "Ajusta las porciones",
+                  "Tu recomendación",
+                ][step]
+              }
+            </StepHeading>
             {step < 2 ? (
               <form
                 onSubmit={(e) => {
@@ -407,7 +450,9 @@ export function Advisor({ market, items }: { market: Market; items: Item[] }) {
             ) : (
               result && (
                 <div className="advisor-result">
-                  <h2>{calculation.total.toLocaleString("es")} g</h2>
+                  <h2>
+                    <Counter value={calculation.total} /> g
+                  </h2>
                   <p>
                     {guests} comensales × {grams} g. {guide.basis}
                   </p>

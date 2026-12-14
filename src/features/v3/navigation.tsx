@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Chapter } from "@/components/chapter";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
@@ -57,14 +58,19 @@ export function Navigation({ market, logo }: { market: Market; logo: string }) {
       </Link>
       <nav className="desktop-nav" aria-label="Navegación principal">
         {nav.map(([label, route]) => (
-          <Link key={route} href={`/${market}/${route}`}>
+          <Link
+            key={route}
+            aria-current={section === route ? "page" : undefined}
+            href={`/${market}/${route}`}
+          >
             {label}
           </Link>
         ))}
       </nav>
       <div className="header-actions">
         <Link href={next} aria-label={`Cambiar a ${marketNames[other]}`}>
-          {marketNames[market]} <span aria-hidden="true">⇄</span>
+          {marketNames[market]} <span aria-hidden="true">→</span>{" "}
+          {marketNames[other]}
         </Link>
         <button onClick={() => open(market)}>
           Carrito{" "}
@@ -99,6 +105,7 @@ export function Navigation({ market, logo }: { market: Market; logo: string }) {
             {nav.map(([label, route]) => (
               <Link
                 key={route}
+                aria-current={section === route ? "page" : undefined}
                 href={`/${market}/${route}`}
                 onClick={() => setMenu(false)}
               >
@@ -140,18 +147,22 @@ export function Footer({ market, logo }: { market: Market; logo: string }) {
 }
 export function Causes({ market }: { market: Market }) {
   return (
-    <section id="solidaridad" className="band">
-      <h2>Compartir también es ayudar.</h2>
-      <p>El aporte es voluntario y se hace directamente a cada organización.</p>
-      <div className="cause-grid">
-        {causes(market).map((cause) => (
-          <article key={cause.name}>
-            <h3>{cause.name}</h3>
-            <p>{cause.description}</p>
-            <a href={cause.url}>Conocer cómo ayudar</a>
-          </article>
-        ))}
-      </div>
-    </section>
+    <div id="solidaridad">
+      <Chapter kind="community" className="band">
+        <h2>Compartir también es ayudar.</h2>
+        <p>
+          El aporte es voluntario y se hace directamente a cada organización.
+        </p>
+        <div className="cause-grid">
+          {causes(market).map((cause) => (
+            <article key={cause.name}>
+              <h3>{cause.name}</h3>
+              <p>{cause.description}</p>
+              <a href={cause.url}>Conocer cómo ayudar</a>
+            </article>
+          ))}
+        </div>
+      </Chapter>
+    </div>
   );
 }

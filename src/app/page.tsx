@@ -12,8 +12,7 @@ export default function Entry() {
           height="66"
         />
         <h1>
-          Una buena mesa.
-          <br />
+          <span>Una buena mesa.</span>
           <em>Dos maneras de llegar.</em>
         </h1>
         <p>

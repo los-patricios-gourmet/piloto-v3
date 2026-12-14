@@ -91,7 +91,11 @@ for (const width of [320, 430, 768, 1440]) {
         .getByRole("heading", { level: 1 })
         .boundingBox();
       await page.getByRole("button", { name: "Foto anterior" }).click();
-      await expect(page.getByText("7 / 7", { exact: true })).toBeVisible();
+      const region = page.getByRole("region", { name: "Productos destacados" });
+      const counter = region.getByText(/^\d+ \/ \d+$/);
+      const total = (await counter.innerText()).split(" / ")[1];
+      await expect(counter).toHaveText(total + " / " + total);
+      await expect(region.locator(".photo-placeholder")).toHaveCount(0);
       const after = await page.getByRole("heading", { level: 1 }).boundingBox();
       expect(after?.x).toBe(before?.x);
       expect(

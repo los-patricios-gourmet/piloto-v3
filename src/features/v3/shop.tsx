@@ -1,9 +1,12 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { Chapter } from "@/components/chapter";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
   marketNames,
+  minimumPrice,
+  startingPrice,
   priceText,
   type Item,
   type Market,
@@ -32,10 +35,11 @@ export function ItemCard({ market, card }: { market: Market; card: Card }) {
         <Link href={path}>{item.title}</Link>
       </h3>
       <p>{item.desc}</p>
-      <p className="item-price">
-        {item.offers.length > 1 && offer.price !== null ? "Desde " : ""}
-        {priceText(market, offer.price)}
-      </p>
+      <p className="item-price">{startingPrice(market, item.offers)}</p>
+      {minimumPrice(item.offers) !== null &&
+        item.offers.some((offer) => offer.price === null) && (
+          <small>También hay formatos por cotizar</small>
+        )}
       <small>
         {item.offers.length > 1
           ? `${item.offers.length} presentaciones`
@@ -71,6 +75,36 @@ export function Catalogue({
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState("");
+  useEffect(() => {
+    function sync() {
+      const params = new URLSearchParams(location.search);
+      setQuery(params.get("q") ?? "");
+      setCategory(params.get("categoria") ?? "");
+      setSort(params.get("orden") ?? "");
+    }
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [market]);
+
+  function filters(q: string, c: string, s: string, push = false) {
+    setQuery(q);
+    setCategory(c);
+    setSort(s);
+    const url = new URL(location.href);
+    for (const [key, value] of [
+      ["q", q],
+      ["categoria", c],
+      ["orden", s],
+    ]) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) {
+      if (push) history.pushState(null, "", url);
+      else history.replaceState(null, "", url);
+    }
+  }
   const categories = [...new Set(cards.map((card) => card.item.category))];
   const result = cards.filter(
     ({ item }) =>
@@ -84,8 +118,8 @@ export function Catalogue({
   if (sort === "price")
     result.sort(
       (a, b) =>
-        Math.min(...a.item.offers.map((o) => o.price ?? Infinity)) -
-        Math.min(...b.item.offers.map((o) => o.price ?? Infinity)),
+        (minimumPrice(a.item.offers) ?? Infinity) -
+        (minimumPrice(b.item.offers) ?? Infinity),
     );
   return (
     <main className="band catalogue">
@@ -100,7 +134,7 @@ export function Catalogue({
           <input
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => filters(event.target.value, category, sort)}
             placeholder="Caviar, trufa, magret…"
           />
         </label>
@@ -108,7 +142,9 @@ export function Catalogue({
           Ordenar
           <select
             value={sort}
-            onChange={(event) => setSort(event.target.value)}
+            onChange={(event) =>
+              filters(query, category, event.target.value, true)
+            }
           >
             <option value="">Selección</option>
             <option value="name">Nombre</option>
@@ -122,7 +158,7 @@ export function Catalogue({
             type="button"
             key={name}
             aria-pressed={category === name}
-            onClick={() => setCategory(name)}
+            onClick={() => filters(query, name, sort, true)}
           >
             {name || "Todo"}
           </button>
@@ -137,15 +173,14 @@ export function Catalogue({
           <button
             className="text-button"
             onClick={() => {
-              setQuery("");
-              setCategory("");
+              filters("", "", "", true);
             }}
           >
             Limpiar filtros
           </button>
         </div>
       )}
-      <div className="product-grid">
+      <Chapter kind="list" className="product-grid">
         <AnimatePresence initial={false}>
           {result.map((card) => (
             <motion.div
@@ -160,7 +195,7 @@ export function Catalogue({
             </motion.div>
           ))}
         </AnimatePresence>
-      </div>
+      </Chapter>
     </main>
   );
 }
@@ -181,7 +216,7 @@ export function ProductSelection({
   return (
     <div className="product-detail">
       <div>
-        <div className="detail-photo">
+        <Chapter kind="details" className="detail-photo">
           <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={picture}
@@ -193,16 +228,16 @@ export function ProductSelection({
               <Visual {...images[picture]} eager />
             </motion.div>
           </AnimatePresence>
-        </div>
+        </Chapter>
         {images.length > 1 && (
-          <div className="chips" aria-label="Galería">
+          <div className="chips gallery-choices" aria-label="Galería">
             {images.map((image, index) => (
               <button
                 key={image.alt}
                 aria-pressed={picture === index}
                 onClick={() => setPicture(index)}
               >
-                Vista {index + 1}
+                {image.alt}
               </button>
             ))}
           </div>

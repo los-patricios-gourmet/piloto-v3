@@ -3,6 +3,7 @@ import { logoAsset } from "@/components/photograph";
 import { BasketProvider } from "@/features/v3/basket";
 import { Opening } from "@/features/v3/entrance";
 import "./v3.css";
+import "./v31.css";
 export const metadata: Metadata = {
   title: {
     default: "Los Patricios Gourmet",

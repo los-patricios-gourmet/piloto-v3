@@ -13,7 +13,12 @@ export default function Page() {
             {assortment(market).length} productos · {recipes(market).length}{" "}
             recetas
           </p>
-          <div className="table-scroll">
+          <div
+            className="table-scroll"
+            role="region"
+            aria-label={`Tabla de productos de ${marketNames[market]}`}
+            tabIndex={0}
+          >
             <table>
               <thead>
                 <tr>

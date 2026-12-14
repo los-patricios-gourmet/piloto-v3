@@ -1,3 +1,6 @@
+import { Chapter } from "@/components/chapter";
+import { photo } from "@/components/photograph";
+import { Visual } from "@/components/visual";
 import { notFound } from "next/navigation";
 import { isMarket, marketNames } from "@/data/commerce";
 import { Causes, Contact } from "@/features/v3/navigation";
@@ -11,21 +14,27 @@ export default async function Page({
   if (!isMarket(country)) notFound();
   return (
     <main>
-      <section className="story-panel band">
-        <p className="kicker">Nuestra historia</p>
-        <h1>
-          Una familia.
-          <br />
-          Dos países.
-          <br />
-          <em>El mismo amor por la buena mesa.</em>
-        </h1>
-        <p>
-          Los Patricios Gourmet conecta ingredientes y personas en Chile y Perú.
-          Una historia familiar que se vive en la cocina y se comparte en cada
-          mesa.
-        </p>
-      </section>
+      <Chapter kind="story" className="story-edit band">
+        <div className="story-photo">
+          <Visual
+            image={photo(country === "cl" ? "torchon-mesa" : "trufa-pasta")}
+            alt="Inspiración para compartir en la mesa"
+          />
+        </div>
+        <div>
+          <p className="kicker">Nuestra historia</p>
+          <h1>
+            <span>Una familia.</span>
+            <span>Dos países.</span>
+            <em>El mismo amor por la buena mesa.</em>
+          </h1>
+          <p>
+            Los Patricios Gourmet conecta ingredientes y personas en Chile y
+            Perú. Una historia familiar que se vive en la cocina y se comparte
+            en cada mesa.
+          </p>
+        </div>
+      </Chapter>
       <Causes market={country} />
       <section className="band" id="contacto">
         <h2>Contacto · {marketNames[country]}</h2>

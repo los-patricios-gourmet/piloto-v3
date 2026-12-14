@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Chapter } from "@/components/chapter";
 import { notFound } from "next/navigation";
 import { isMarket, recipes } from "@/data/commerce";
 import { photo } from "@/components/photograph";
@@ -20,19 +21,21 @@ export default async function Page({
         </h1>
       </div>
       {recipes(country).map((recipe) => (
-        <article className="editorial recipe-row" key={recipe.id}>
-          <Visual image={photo(recipe.image)} alt={recipe.imageAlt} />
-          <div>
-            <h2>{recipe.title}</h2>
-            <p>{recipe.description}</p>
-            <Link
-              className="text-button"
-              href={`/${country}/recetas/${recipe.id}`}
-            >
-              Leer receta →
-            </Link>
-          </div>
-        </article>
+        <Chapter kind="recipe" key={recipe.id}>
+          <article className="editorial recipe-row">
+            <Visual image={photo(recipe.image)} alt={recipe.imageAlt} />
+            <div>
+              <h2>{recipe.title}</h2>
+              <p>{recipe.description}</p>
+              <Link
+                className="text-button"
+                href={`/${country}/recetas/${recipe.id}`}
+              >
+                Leer receta →
+              </Link>
+            </div>
+          </article>
+        </Chapter>
       ))}
     </main>
   );

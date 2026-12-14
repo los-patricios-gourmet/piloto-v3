@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Chapter } from "@/components/chapter";
 import { notFound } from "next/navigation";
 import { findItem, isMarket, recipes } from "@/data/commerce";
 import { photo } from "@/components/photograph";
@@ -30,15 +31,15 @@ export default async function Page({
         </div>
       </div>
       <div className="recipe-content">
-        <section>
+        <Chapter kind="ingredients">
           <h2>Ingredientes</h2>
           <ul>
             {recipe.ingredients.map((value) => (
               <li key={value}>{value}</li>
             ))}
           </ul>
-        </section>
-        <section>
+        </Chapter>
+        <Chapter kind="method">
           <h2>Preparación</h2>
           <ol>
             {recipe.steps.map((step) => (
@@ -46,7 +47,7 @@ export default async function Page({
             ))}
           </ol>
           <p>{recipe.tip}</p>
-        </section>
+        </Chapter>
       </div>
       <h2>Ingredientes de nuestra colección</h2>
       <div className="product-grid">

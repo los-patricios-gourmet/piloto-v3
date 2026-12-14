@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { priceText, type Item, type Market } from "@/data/commerce";
+import { startingPrice, type Item, type Market } from "@/data/commerce";
 import { Visual, type Photo } from "@/components/visual";
 
 export function Opening({ logo }: { logo: string }) {
@@ -18,16 +18,22 @@ export function Opening({ logo }: { logo: string }) {
       return;
     }
     setVisible(true);
-    const timeout = setTimeout(() => setVisible(false), 480);
+    document.documentElement.classList.add("brand-opening");
+    const timeout = setTimeout(() => setVisible(false), 390);
     const dismiss = () => setVisible(false);
     window.addEventListener("keydown", dismiss, { once: true });
     return () => {
       clearTimeout(timeout);
+      document.documentElement.classList.remove("brand-opening");
       window.removeEventListener("keydown", dismiss);
     };
   }, []);
   return (
-    <AnimatePresence>
+    <AnimatePresence
+      onExitComplete={() =>
+        document.documentElement.classList.remove("brand-opening")
+      }
+    >
       {visible && (
         <motion.div
           className="opening"
@@ -35,13 +41,16 @@ export function Opening({ logo }: { logo: string }) {
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.img
-            src={logo}
-            alt=""
-            initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
-            animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
-            transition={{ duration: 0.42 }}
-          />
+          <div className="opening-mark">
+            <motion.img
+              src={logo}
+              alt=""
+              initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
+              animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
+              transition={{ duration: 0.38 }}
+            />
+            <span>Chile · Perú</span>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
@@ -57,13 +66,16 @@ export type Slide = {
 };
 export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const touchStart = useRef<number | null>(null);
   const reduced = useReducedMotion();
   const slide = slides[index];
   function select(delta: number) {
+    setDirection(delta);
     setIndex((current) => (current + delta + slides.length) % slides.length);
   }
   return (
-    <section className="hero-v3">
+    <section className="hero-v3" data-market={market}>
       <div className="hero-copy">
         <p className="kicker">
           Los Patricios Gourmet · {market === "pe" ? "Perú" : "Chile"}
@@ -81,15 +93,56 @@ export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
           Explorar la colección <span aria-hidden="true">→</span>
         </Link>
       </div>
-      <div className="hero-media">
-        <AnimatePresence mode="wait" initial={false}>
+      <div
+        className="hero-media"
+        role="region"
+        aria-label="Productos destacados"
+        onTouchStart={(event) => {
+          touchStart.current = event.touches[0]?.clientX ?? null;
+        }}
+        onTouchEnd={(event) => {
+          const start = touchStart.current;
+          touchStart.current = null;
+          const end = event.changedTouches[0]?.clientX;
+          if (start !== null && end !== undefined && Math.abs(end - start) > 45)
+            select(end < start ? 1 : -1);
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            select(event.key === "ArrowRight" ? 1 : -1);
+          }
+        }}
+      >
+        <AnimatePresence custom={direction} initial={false}>
           <motion.div
             className="hero-frame"
             key={slide.item.id}
-            initial={{ opacity: 0, scale: reduced ? 1 : 1.025 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reduced ? 0 : 0.28 }}
+            custom={direction}
+            variants={{
+              in: (d: number) => ({
+                opacity: 0,
+                x: reduced ? 0 : d * 26,
+                clipPath: reduced
+                  ? "none"
+                  : d > 0
+                    ? "inset(0 0 0 18%)"
+                    : "inset(0 18% 0 0)",
+              }),
+              open: {
+                opacity: 1,
+                x: 0,
+                clipPath: reduced ? "none" : "inset(0 0 0 0)",
+              },
+              out: (d: number) => ({ opacity: 0, x: reduced ? 0 : d * -18 }),
+            }}
+            initial="in"
+            animate="open"
+            exit="out"
+            transition={{
+              duration: reduced ? 0 : 0.46,
+              ease: [0.22, 1, 0.36, 1],
+            }}
           >
             <Visual
               image={slide.image}
@@ -103,16 +156,12 @@ export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
                 <Link href={`/${market}/producto/${slide.item.id}`}>
                   {slide.item.title}
                 </Link>
-                <small>
-                  {slide.item.offers[0].price === null
-                    ? "Por cotizar"
-                    : "Desde " + priceText(market, slide.item.offers[0].price)}
-                </small>
+                <small>{startingPrice(market, slide.item.offers)}</small>
               </div>
             </div>
           </motion.div>
         </AnimatePresence>
-        <div className="hero-controls">
+        <div className="hero-controls" hidden={slides.length < 2}>
           <button aria-label="Foto anterior" onClick={() => select(-1)}>
             ←
           </button>
