@@ -97,7 +97,7 @@ body {
   border-radius: 48% 48% 2px 2px / 15% 15% 2px 2px;
   min-height: 500px;
   background: #13202a;
-  animation: stage-in 0.9s var(--ease) both;
+  isolation: isolate;
 }
 .hero-v3[data-market="pe"] .hero-media {
   border-radius: 2px 48% 48% 2px / 2px 16% 16% 2px;
@@ -130,14 +130,26 @@ body {
   outline-offset: -4px;
   outline-color: var(--gold);
 }
+.hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: var(--stage);
+  animation: stage-in 0.65s var(--ease) both;
+}
+.hero-controls {
+  z-index: 2;
+}
 @keyframes stage-in {
   from {
-    clip-path: inset(0 4% 8% 4% round 45% 45% 2px 2px);
-    filter: brightness(0.78);
+    clip-path: inset(0);
+    opacity: 0.22;
   }
   to {
-    clip-path: inset(0);
-    filter: brightness(1);
+    clip-path: inset(0 0 100% 0);
+    opacity: 0;
   }
 }
 .arrival-media {
@@ -331,11 +343,11 @@ body {
 @keyframes route-land {
   from {
     translate: 0 0.4rem;
-    filter: brightness(0.96);
+    opacity: 0.96;
   }
   to {
     translate: none;
-    filter: none;
+    opacity: 1;
   }
 }
 @keyframes plate-open {
@@ -536,7 +548,7 @@ body {
 .brand-opening .hero-copy h1 :is(span, em) {
   animation-delay: 0.35s;
 }
-.brand-opening .hero-media {
+.brand-opening .hero-media::after {
   animation-delay: 0.27s;
 }
 .arrival h1 {
