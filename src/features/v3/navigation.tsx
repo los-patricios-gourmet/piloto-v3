@@ -4,16 +4,15 @@ import { Chapter } from "@/components/chapter";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import {
-  causes,
-  contacts,
-  findItem,
-  instagram,
-  marketNames,
-  recipes,
-  type Market,
-} from "@/data/commerce";
+import { causes, marketNames, type Market } from "@/data/commerce";
 import { useBasket } from "./basket";
+import { useDemo } from "@/features/demo-store";
+import {
+  liveItem,
+  publishedRecipes,
+  productPath,
+  recipePath,
+} from "@/data/demo";
 const nav = [
   ["Catálogo", "catalogo"],
   ["Recetas", "recetas"],
@@ -26,16 +25,19 @@ export function Navigation({ market, logo }: { market: Market; logo: string }) {
   const { lines, open } = useBasket();
   const other = market === "pe" ? "cl" : "pe";
   const [, , section, slug] = path.split("/");
-  const exists = slug
-    ? section === "producto"
-      ? !!findItem(other, slug)
-      : section === "recetas" &&
-        recipes(other).some((recipe) => recipe.id === slug)
-    : true;
+  const data = useDemo().data[other];
   const next =
-    section === "carrito" || section === "checkout" || !exists
-      ? `/${other}/${section === "recetas" ? "recetas" : "catalogo"}`
-      : path.replace(/^\/(pe|cl)(?=\/|$)/, `/${other}`);
+    slug && section === "producto"
+      ? liveItem(data, slug)
+        ? productPath(other, slug)
+        : `/${other}/catalogo`
+      : slug && section === "recetas"
+        ? publishedRecipes(data).some(({ id }) => id === slug)
+          ? recipePath(other, slug)
+          : `/${other}/recetas`
+        : section === "carrito" || section === "checkout"
+          ? `/${other}/catalogo`
+          : path.replace(/^\/(pe|cl)(?=\/|$)/, `/${other}`);
   const count = lines.filter((line) => line.market === market).length;
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -138,7 +140,7 @@ export function Navigation({ market, logo }: { market: Market; logo: string }) {
   );
 }
 export function Contact({ market }: { market: Market }) {
-  const { phone, email } = contacts(market);
+  const { phone, email, instagram } = useDemo().data[market].settings;
   return (
     <div className="contact-links">
       <a href={`mailto:${email}`}>{email}</a>

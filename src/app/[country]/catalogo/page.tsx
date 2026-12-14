@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
-import { assortment, isMarket } from "@/data/commerce";
-import { photo } from "@/components/photograph";
-import { Catalogue } from "@/features/v3/shop";
+import { isMarket } from "@/data/commerce";
+import { LiveCatalogue } from "@/features/v3/live-content";
 export const metadata = { title: "Catálogo" };
 export default async function Page({
   params,
@@ -10,13 +9,5 @@ export default async function Page({
 }) {
   const { country } = await params;
   if (!isMarket(country)) notFound();
-  return (
-    <Catalogue
-      market={country}
-      cards={assortment(country).map((item) => ({
-        item,
-        image: photo(item.img),
-      }))}
-    />
-  );
+  return <LiveCatalogue market={country} />;
 }

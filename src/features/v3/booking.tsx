@@ -3,16 +3,21 @@ import Link from "@/components/route-motion";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {
-  contacts,
   guideFor,
   marketNames,
   priceText,
-  recipes,
   suggest,
   type Item,
   type Market,
 } from "@/data/commerce";
 import { Counter } from "./editorial";
+import { useDemo } from "@/features/demo-store";
+import {
+  createTransaction,
+  isAvailable,
+  publishedRecipes,
+  recipePath,
+} from "@/data/demo";
 import { BasketLines, BasketSummary, resolvedLines, useBasket } from "./basket";
 
 function StepHeading({
@@ -34,7 +39,8 @@ function StepHeading({
 }
 export function CartPage({ market }: { market: Market }) {
   const { lines } = useBasket();
-  const hasItems = resolvedLines(lines, market).length > 0;
+  const shop = useDemo().data[market];
+  const hasItems = resolvedLines(lines, market, shop).length > 0;
   return (
     <main className="band narrow">
       <h1>Tu carrito</h1>
@@ -57,7 +63,9 @@ export function CartPage({ market }: { market: Market }) {
 }
 export function Checkout({ market }: { market: Market }) {
   const { lines } = useBasket();
-  const entries = resolvedLines(lines, market);
+  const { data, update } = useDemo();
+  const entries = resolvedLines(lines, market, data[market]);
+  const [recorded, setRecorded] = useState(false);
   const [step, setStep] = useState(0);
   const [details, setDetails] = useState({
     name: "",
@@ -67,12 +75,49 @@ export function Checkout({ market }: { market: Market }) {
     note: "",
   });
   const [error, setError] = useState("");
-  const contact = contacts(market);
+  const contact = data[market].settings;
+  function recordDemo() {
+    try {
+      update(market, (latest) => {
+        const current = resolvedLines(lines, market, latest);
+        if (
+          current.length !==
+          lines.filter((line) => line.market === market).length
+        )
+          throw Error(
+            "Revisa la disponibilidad de tu carrito antes de registrar la demostración.",
+          );
+        const kind = current.some(({ variant }) => variant.price === null)
+          ? "quotation"
+          : "order";
+        return createTransaction(
+          latest,
+          kind,
+          current.map(({ item, variant, quantity }) => ({
+            product: item.title,
+            variant: variant.label,
+            category: item.category,
+            unit: variant.unit,
+            unitPrice: variant.price,
+            quantity,
+          })),
+        );
+      });
+      setRecorded(true);
+      setError("");
+    } catch (e) {
+      setError(
+        e instanceof Error
+          ? e.message
+          : "No se pudo registrar la demostración.",
+      );
+    }
+  }
   const request = [
     `Solicitud de Los Patricios Gourmet · ${marketNames[market]}`,
     ...entries.map(
       (line) =>
-        `${line.quantity} ${line.variant.unit} · ${line.item.title} · ${line.variant.label} · ${priceText(market, line.variant.price === null ? null : Math.round(line.quantity * line.variant.price))}`,
+        `${line.quantity} ${line.variant.unit} · ${line.item.title} · ${line.variant.label} · ${priceText(market, line.variant.price === null ? null : line.quantity * line.variant.price)}`,
     ),
     `Nombre: ${details.name}`,
     `Correo: ${details.email}`,
@@ -243,7 +288,24 @@ export function Checkout({ market }: { market: Market }) {
                     correo. El equipo confirmará precios, disponibilidad y
                     entrega.
                   </p>
+                  {error && <p role="alert">{error}</p>}
+                  <p>
+                    El registro demo usa un contacto ficticio y no envía la
+                    solicitud.
+                  </p>
                   <div className="actions">
+                    <button
+                      type="button"
+                      className="button"
+                      disabled={recorded}
+                      onClick={recordDemo}
+                    >
+                      {recorded
+                        ? "Demostración registrada"
+                        : entries.some(({ variant }) => variant.price === null)
+                          ? "Registrar cotización demo"
+                          : "Registrar pedido demo"}
+                    </button>
                     <a
                       className="button"
                       target="_blank"
@@ -285,7 +347,8 @@ export function Advisor({ market, items }: { market: Market; items: Item[] }) {
   const [result, setResult] = useState(false);
   const { change, open } = useBasket();
   const item = items.find((item) => item.id === id) ?? items[0];
-  const related = recipes(market).filter((recipe) =>
+  const shop = useDemo().data[market];
+  const related = publishedRecipes(shop).filter((recipe) =>
     recipe.products.includes(item.id),
   );
   const guide = guideFor(item.id);
@@ -476,31 +539,32 @@ export function Advisor({ market, items }: { market: Market; items: Item[] }) {
                   {note && <p>Tu nota: {note}</p>}
                   {related.map((recipe) => (
                     <p key={recipe.id}>
-                      <Link href={`/${market}/recetas/${recipe.id}`}>
+                      <Link href={recipePath(market, recipe.id)}>
                         {recipe.title}
                       </Link>
                     </p>
                   ))}
                   <div className="actions">
-                    {calculation.quantity !== null && (
-                      <button
-                        className="button"
-                        onClick={() => {
-                          change(
-                            {
-                              market,
-                              id,
-                              offer: offer.id,
-                              quantity: calculation.quantity!,
-                            },
-                            true,
-                          );
-                          open(market);
-                        }}
-                      >
-                        Añadir recomendación
-                      </button>
-                    )}
+                    {calculation.quantity !== null &&
+                      isAvailable(shop, item.id, offer.id) && (
+                        <button
+                          className="button"
+                          onClick={() => {
+                            change(
+                              {
+                                market,
+                                id,
+                                offer: offer.id,
+                                quantity: calculation.quantity!,
+                              },
+                              true,
+                            );
+                            open(market);
+                          }}
+                        >
+                          Añadir recomendación
+                        </button>
+                      )}
                     <Link href={`/${market}/producto/${id}`}>Ver producto</Link>
                     <button className="text-button" onClick={() => setStep(1)}>
                       Ajustar porciones

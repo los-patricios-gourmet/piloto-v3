@@ -122,7 +122,8 @@ export function priceText(market: Market, price: number | null) {
     : new Intl.NumberFormat(market === "pe" ? "es-PE" : "es-CL", {
         style: "currency",
         currency: market === "pe" ? "PEN" : "CLP",
-        maximumFractionDigits: 0,
+        minimumFractionDigits: 0,
+        maximumFractionDigits: market === "pe" ? 2 : 0,
       }).format(price);
 }
 export function minimumPrice(offers: Offer[]) {

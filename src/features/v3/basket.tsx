@@ -9,7 +9,15 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { findItem, quantityFor, priceText, type Market } from "@/data/commerce";
+import { quantityFor, priceText, type Market } from "@/data/commerce";
+import { useDemo } from "@/features/demo-store";
+import {
+  inventoryRecord,
+  isAvailable,
+  liveItem,
+  productPath,
+  type MarketData,
+} from "@/data/demo";
 
 type Line = { market: Market; id: string; offer: string; quantity: number };
 type State = {
@@ -24,13 +32,20 @@ export function useBasket() {
   if (!state) throw new Error("Carrito sin proveedor");
   return state;
 }
-export function resolvedLines(lines: Line[], market: Market) {
+export function resolvedLines(lines: Line[], market: Market, shop: MarketData) {
   return lines
     .filter((line) => line.market === market)
     .flatMap((line) => {
-      const item = findItem(market, line.id);
+      const item = liveItem(shop, line.id);
       const offer = item?.offers.find((offer) => offer.id === line.offer);
-      return item && offer ? [{ ...line, item, variant: offer }] : [];
+      const stock = inventoryRecord(shop, line.id, line.offer).stock;
+      return item &&
+        offer &&
+        isAvailable(shop, line.id, line.offer) &&
+        (stock === null || stock >= line.quantity) &&
+        quantityFor(offer, line.quantity)
+        ? [{ ...line, item, variant: offer }]
+        : [];
     });
 }
 export function BasketProvider({ children }: { children: ReactNode }) {
@@ -38,24 +53,21 @@ export function BasketProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [drawer, setDrawer] = useState<Market | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const { data } = useDemo();
   useEffect(() => {
     try {
       const data: unknown = JSON.parse(localStorage.getItem(key) ?? "[]");
       if (Array.isArray(data))
         setLines(
-          (["pe", "cl"] as const).flatMap((market) =>
-            resolvedLines(
-              data.filter(
-                (line) =>
-                  line &&
-                  typeof line === "object" &&
-                  typeof line.quantity === "number",
-              ),
-              market,
-            ).flatMap(({ id, offer, quantity, variant }) => {
-              const valid = quantityFor(variant, quantity);
-              return valid ? [{ market, id, offer, quantity: valid }] : [];
-            }),
+          data.filter(
+            (line): line is Line =>
+              line &&
+              (line.market === "pe" || line.market === "cl") &&
+              typeof line.id === "string" &&
+              typeof line.offer === "string" &&
+              typeof line.quantity === "number" &&
+              Number.isFinite(line.quantity) &&
+              line.quantity > 0,
           ),
         );
     } catch {}
@@ -68,20 +80,29 @@ export function BasketProvider({ children }: { children: ReactNode }) {
       } catch {}
   }, [ready, lines]);
   function change(line: Line, add = false) {
-    const offer = findItem(line.market, line.id)?.offers.find(
-      (item) => item.id === line.offer,
+    const shop = data[line.market];
+    const offer = liveItem(shop, line.id)?.offers.find(
+      ({ id }) => id === line.offer,
     );
-    if (!offer) return;
+    if (
+      line.quantity !== 0 &&
+      (!offer || !isAvailable(shop, line.id, line.offer))
+    )
+      return;
     setLines((current) => {
       const match = (item: Line) =>
         item.market === line.market &&
         item.id === line.id &&
         item.offer === line.offer;
       const prior = current.find(match);
-      const quantity = quantityFor(
-        offer,
-        line.quantity + (add ? (prior?.quantity ?? 0) : 0),
-      );
+      const amount = line.quantity + (add ? (prior?.quantity ?? 0) : 0);
+      const quantity = offer ? quantityFor(offer, amount) : 0;
+      const available = inventoryRecord(shop, line.id, line.offer).stock;
+      if (
+        line.quantity !== 0 &&
+        (!quantity || (available !== null && quantity > available))
+      )
+        return current;
       if (prior)
         return current.flatMap((item) =>
           match(item) ? (quantity ? [{ ...line, quantity }] : []) : [item],
@@ -148,11 +169,40 @@ export function BasketProvider({ children }: { children: ReactNode }) {
 }
 export function BasketLines({ market }: { market: Market }) {
   const { lines, change } = useBasket();
-  const entries = resolvedLines(lines, market);
+  const current = useDemo().data[market];
+  const entries = resolvedLines(lines, market, current);
+  const invalid = lines.filter(
+    (line) =>
+      line.market === market &&
+      !entries.some(
+        (entry) => entry.id === line.id && entry.offer === line.offer,
+      ),
+  );
   return (
     <>
       {!entries.length && (
         <p>Tu selección está vacía. Explora el catálogo para empezar.</p>
+      )}
+      {invalid.length > 0 && (
+        <div className="notice">
+          <p>
+            Algunas presentaciones cambiaron o superan la disponibilidad. Se
+            excluyen del subtotal y de la solicitud.
+          </p>
+          {invalid.map((line) => (
+            <button
+              type="button"
+              className="text-button"
+              key={line.id + "/" + line.offer}
+              onClick={() => change({ ...line, quantity: 0 })}
+            >
+              Quitar{" "}
+              {current.products.find(({ id }) => id === line.id)?.title ??
+                line.id}{" "}
+              · {line.offer}
+            </button>
+          ))}
+        </div>
       )}
       <ul className="basket-lines">
         <AnimatePresence initial={false}>
@@ -163,7 +213,7 @@ export function BasketLines({ market }: { market: Market }) {
               exit={{ opacity: 0, x: 12 }}
             >
               <div>
-                <Link href={`/${market}/producto/${line.id}`}>
+                <Link href={productPath(market, line.id)}>
                   {line.item.title}
                 </Link>
                 <small>{line.variant.label}</small>
@@ -173,7 +223,7 @@ export function BasketLines({ market }: { market: Market }) {
                   market,
                   line.variant.price === null
                     ? null
-                    : Math.round(line.quantity * line.variant.price),
+                    : line.quantity * line.variant.price,
                 )}
               </strong>
               <label>
@@ -183,6 +233,10 @@ export function BasketLines({ market }: { market: Market }) {
                   type="number"
                   step={line.variant.unit === "kg" ? ".01" : "1"}
                   min={line.variant.unit === "kg" ? ".01" : 1}
+                  max={
+                    inventoryRecord(current, line.id, line.offer).stock ??
+                    undefined
+                  }
                   defaultValue={line.quantity}
                   onBlur={(event) => {
                     if (
@@ -214,7 +268,8 @@ export function BasketLines({ market }: { market: Market }) {
 }
 export function BasketSummary({ market }: { market: Market }) {
   const { lines } = useBasket();
-  const entries = resolvedLines(lines, market);
+  const shop = useDemo().data[market];
+  const entries = resolvedLines(lines, market, shop);
   const known = entries.filter((line) => line.variant.price !== null);
   const pending = entries.length - known.length;
   return (
@@ -226,7 +281,7 @@ export function BasketSummary({ market }: { market: Market }) {
               market,
               known.reduce(
                 (total, line) =>
-                  total + Math.round(line.quantity * (line.variant.price ?? 0)),
+                  total + line.quantity * (line.variant.price ?? 0),
                 0,
               ),
             )

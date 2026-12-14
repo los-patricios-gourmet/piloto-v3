@@ -8,6 +8,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { startingPrice, type Item, type Market } from "@/data/commerce";
+import { productPath } from "@/data/demo";
 import { Visual, type Photo } from "@/components/visual";
 
 const OPENING_DURATION = 2800;
@@ -90,8 +91,9 @@ export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
   const [direction, setDirection] = useState(1);
   const touchStart = useRef<number | null>(null);
   const reduced = useReducedMotion();
-  const slide = slides[index];
+  const slide = slides[index % slides.length];
   function select(delta: number) {
+    if (slides.length < 2) return;
     setDirection(delta);
     setIndex((current) => (current + delta + slides.length) % slides.length);
   }
@@ -135,64 +137,72 @@ export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
           }
         }}
       >
-        <AnimatePresence custom={direction} initial={false}>
-          <motion.div
-            className="hero-frame"
-            key={slide.item.id}
-            custom={direction}
-            variants={{
-              in: (d: number) => ({
-                opacity: 0,
-                x: reduced ? 0 : d * 26,
-                clipPath: reduced
-                  ? "none"
-                  : d > 0
-                    ? "inset(0 0 0 18%)"
-                    : "inset(0 18% 0 0)",
-              }),
-              open: {
-                opacity: 1,
-                x: 0,
-                clipPath: "inset(0 0 0 0)",
-              },
-              out: (d: number) => ({ opacity: 0, x: reduced ? 0 : d * -18 }),
-            }}
-            initial="in"
-            animate="open"
-            exit="out"
-            transition={{
-              duration: reduced ? 0 : 0.46,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            <SlideContent>
-              <Visual
-                image={slide.image}
-                alt={slide.alt}
-                eager={index === 0}
-                fit={slide.fit}
-                position={slide.position}
-              />
-              <div className="hero-caption">
-                <div>
-                  <Link href={`/${market}/producto/${slide.item.id}`}>
-                    {slide.item.title}
-                  </Link>
-                  <small>
-                    {startingPrice(market, slide.item.offers)}
-                    {slide.image.illustrative && <> · Imagen ilustrativa</>}
-                  </small>
+        {!slide && (
+          <Visual
+            image={{ src: null, illustrative: false }}
+            alt="Selección gourmet"
+          />
+        )}
+        {slide && (
+          <AnimatePresence custom={direction} initial={false}>
+            <motion.div
+              className="hero-frame"
+              key={slide.item.id}
+              custom={direction}
+              variants={{
+                in: (d: number) => ({
+                  opacity: 0,
+                  x: reduced ? 0 : d * 26,
+                  clipPath: reduced
+                    ? "none"
+                    : d > 0
+                      ? "inset(0 0 0 18%)"
+                      : "inset(0 18% 0 0)",
+                }),
+                open: {
+                  opacity: 1,
+                  x: 0,
+                  clipPath: "inset(0 0 0 0)",
+                },
+                out: (d: number) => ({ opacity: 0, x: reduced ? 0 : d * -18 }),
+              }}
+              initial="in"
+              animate="open"
+              exit="out"
+              transition={{
+                duration: reduced ? 0 : 0.46,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <SlideContent>
+                <Visual
+                  image={slide.image}
+                  alt={slide.alt}
+                  eager={index === 0}
+                  fit={slide.fit}
+                  position={slide.position}
+                />
+                <div className="hero-caption">
+                  <div>
+                    <Link href={productPath(market, slide.item.id)}>
+                      {slide.item.title}
+                    </Link>
+                    <small>
+                      {startingPrice(market, slide.item.offers)}
+                      {slide.image.illustrative && <> · Imagen ilustrativa</>}
+                    </small>
+                  </div>
                 </div>
-              </div>
-            </SlideContent>
-          </motion.div>
-        </AnimatePresence>
+              </SlideContent>
+            </motion.div>
+          </AnimatePresence>
+        )}
         <div className="hero-controls" hidden={slides.length < 2}>
           <button aria-label="Foto anterior" onClick={() => select(-1)}>
             ←
           </button>
           <span aria-live="polite">
-            {index + 1} / {slides.length}
+            {slides.length ? (index % slides.length) + 1 : 0} / {slides.length}
           </span>
           <button aria-label="Foto siguiente" onClick={() => select(1)}>
             →

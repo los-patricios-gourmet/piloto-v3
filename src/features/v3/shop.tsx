@@ -11,6 +11,15 @@ import {
   type Item,
   type Market,
 } from "@/data/commerce";
+import { useDemo } from "@/features/demo-store";
+import {
+  frameKey,
+  inventoryRecord,
+  isAvailable,
+  productPath,
+  type ProductOffer,
+} from "@/data/demo";
+import type { PhotoFrame } from "@/data/photo-frame";
 import { Visual, type Photo } from "@/components/visual";
 import { useBasket } from "./basket";
 
@@ -32,14 +41,28 @@ export function ItemCard({
   const { item, image } = card;
   const { change, open } = useBasket();
   const offer = item.offers[0];
-  const path = `/${market}/producto/${item.id}`;
+  const shop = useDemo().data[market];
+  const path = productPath(market, item.id);
+  const context = catalogue ? "catalog" : "home";
+  const frame = image.id ? shop.frames[frameKey(image.id, context)] : undefined;
+  const available = item.offers.some(({ id }) =>
+    isAvailable(shop, item.id, id),
+  );
   return (
     <article className="item-card">
-      <Link className="item-photo" href={path} aria-label={`Ver ${item.title}`}>
+      <Link
+        className="item-photo"
+        href={path}
+        aria-label={`Ver ${item.title}`}
+        style={
+          !catalogue && frame?.ratio ? { aspectRatio: frame.ratio } : undefined
+        }
+      >
         <Visual
           image={image}
           alt={item.title}
-          context={catalogue ? "catalog" : "home"}
+          context={context}
+          frame={frame}
         />
       </Link>
       <p className="kicker">{item.category}</p>
@@ -55,9 +78,13 @@ export function ItemCard({
       <small>
         {item.offers.length > 1
           ? `${item.offers.length} presentaciones`
-          : offer.label}
+          : (offer?.label ?? "Sin presentaciones publicadas")}
       </small>
-      {item.offers.length === 1 && offer.price !== null ? (
+      {!available ? (
+        <Link className="text-button" href={path}>
+          {offer ? "Consultar disponibilidad" : "Ver ficha"}
+        </Link>
+      ) : item.offers.length === 1 && offer?.price !== null ? (
         <button
           className="text-button"
           onClick={() => {
@@ -69,7 +96,7 @@ export function ItemCard({
         </button>
       ) : (
         <Link className="text-button" href={path}>
-          {offer.price === null
+          {offer?.price === null
             ? "Ver opciones de cotización"
             : "Elegir presentación"}
         </Link>
@@ -217,14 +244,19 @@ export function ProductSelection({
   images,
 }: {
   market: Market;
-  item: Item;
-  images: { image: Photo; alt: string }[];
+  item: Omit<Item, "offers"> & { offers: ProductOffer[] };
+  images: { image: Photo; alt: string; frame?: PhotoFrame }[];
 }) {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(item.offers[0]?.id);
   const [picture, setPicture] = useState(0);
   const [quantity, setQuantity] = useState("1");
   const { change, open } = useBasket();
-  const offer = item.offers[active];
+  const shop = useDemo().data[market];
+  const offer = item.offers.find(({ id }) => id === active) ?? item.offers[0];
+  const available = !!offer && isAvailable(shop, item.id, offer.id);
+  const stock = offer ? inventoryRecord(shop, item.id, offer.id).stock : null;
+  const selected = images[picture] ?? images[0];
+  const aspectRatio = selected.frame?.ratio ?? selected.image.frame?.ratio;
   return (
     <div className="product-detail">
       <div>
@@ -232,12 +264,13 @@ export function ProductSelection({
           <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={picture}
+              style={aspectRatio ? { aspectRatio, height: "auto" } : undefined}
               initial={{ opacity: 0, scale: 1.02 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.22 }}
             >
-              <Visual {...images[picture]} eager />
+              <Visual {...selected} context="product" eager />
             </motion.div>
           </AnimatePresence>
         </Chapter>
@@ -262,89 +295,113 @@ export function ProductSelection({
         <h1>{item.title}</h1>
         <p>{item.detail}</p>
         {item.availability && <p>{item.availability}</p>}
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            change(
-              {
-                market,
-                id: item.id,
-                offer: offer.id,
-                quantity: Number(quantity),
-              },
-              true,
-            );
-            open(market);
-          }}
-        >
-          <fieldset>
-            <legend>Presentación</legend>
-            <div className="variants">
-              {item.offers.map((option, index) => (
-                <label
-                  key={option.id}
-                  className={index === active ? "chosen" : ""}
+        {offer ? (
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!available) return;
+              change(
+                {
+                  market,
+                  id: item.id,
+                  offer: offer.id,
+                  quantity: Number(quantity),
+                },
+                true,
+              );
+              open(market);
+            }}
+          >
+            <fieldset>
+              <legend>Presentación</legend>
+              <div className="variants">
+                {item.offers.map((option) => (
+                  <label
+                    key={option.id}
+                    className={option.id === offer.id ? "chosen" : ""}
+                  >
+                    <input
+                      name="offer"
+                      type="radio"
+                      checked={offer.id === option.id}
+                      onChange={() => {
+                        setActive(option.id);
+                        setPicture(
+                          Math.max(
+                            0,
+                            images.findIndex(
+                              ({ image }) => image.id === option.image,
+                            ),
+                          ),
+                        );
+                        setQuantity("1");
+                      }}
+                    />
+                    {option.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="product-price" aria-live="polite">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.strong
+                  key={offer.id}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
                 >
-                  <input
-                    name="offer"
-                    type="radio"
-                    checked={active === index}
-                    onChange={() => {
-                      setActive(index);
-                      setQuantity("1");
-                    }}
-                  />
-                  {option.label}
-                </label>
-              ))}
+                  {priceText(market, offer.price)}
+                </motion.strong>
+              </AnimatePresence>
+              {market === "cl" && offer.price !== null && (
+                <small>IVA incluido · vigencia por confirmar</small>
+              )}
             </div>
-          </fieldset>
-          <div className="product-price" aria-live="polite">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.strong
-                key={offer.id}
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-              >
-                {priceText(market, offer.price)}
-              </motion.strong>
-            </AnimatePresence>
-            {market === "cl" && offer.price !== null && (
-              <small>IVA incluido · vigencia por confirmar</small>
+            <label>
+              Cantidad ({offer.unit})
+              <input
+                type="number"
+                step={offer.unit === "kg" ? ".01" : "1"}
+                min={offer.unit === "kg" ? ".01" : 1}
+                max={stock ?? undefined}
+                value={quantity}
+                onChange={(event) => setQuantity(event.target.value)}
+                required
+              />
+            </label>
+            {stock !== null && (
+              <p>
+                {stock
+                  ? `Stock de demostración: ${stock} ${offer.unit}`
+                  : "Presentación agotada"}
+              </p>
             )}
-          </div>
-          <label>
-            Cantidad ({offer.unit})
-            <input
-              type="number"
-              step={offer.unit === "kg" ? ".01" : "1"}
-              min={offer.unit === "kg" ? ".01" : 1}
-              value={quantity}
-              onChange={(event) => setQuantity(event.target.value)}
-              required
-            />
-          </label>
-          <button className="button">
-            {offer.price === null ? "Añadir a cotización" : "Añadir al carrito"}
-          </button>
-        </form>
+            <button className="button" disabled={!available}>
+              {offer.price === null
+                ? "Añadir a cotización"
+                : "Añadir al carrito"}
+            </button>
+          </form>
+        ) : (
+          <p>Este producto aún no tiene presentaciones publicadas.</p>
+        )}
         <p className="photo-note">
           Imágenes de producto y preparación. Consulta la presentación exacta
           con el equipo comercial.
         </p>
-        {item.id === "accesorios-caviar" && images[0].image.src && (
-          <p className="photo-note">
-            <a href="https://commons.wikimedia.org/wiki/File:Caviar_spoon_black.jpg">
-              Cucharita de nácar, THOR con recorte de Saibo
-            </a>
-            {" · "}
-            <a href="https://creativecommons.org/licenses/by/2.0/">
-              CC BY 2.0
-            </a>{" "}
-            · tamaño ajustado.
-          </p>
-        )}
+        {selected.image.id === "cucharitas-nacar-wikimedia" &&
+          selected.image.src && (
+            <p className="photo-note">
+              <a href="https://commons.wikimedia.org/wiki/File:Caviar_spoon_black.jpg">
+                Cucharita de nácar, THOR con recorte de Saibo
+              </a>
+              {" · "}
+              <a href="https://creativecommons.org/licenses/by/2.0/">
+                CC BY 2.0
+              </a>{" "}
+              · tamaño ajustado.
+            </p>
+          )}
       </div>
     </div>
   );

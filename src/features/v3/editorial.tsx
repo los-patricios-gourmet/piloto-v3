@@ -1,5 +1,6 @@
 "use client";
 import Link from "@/components/route-motion";
+import { recipePath } from "@/data/demo";
 import {
   AnimatePresence,
   animate,
@@ -184,6 +185,7 @@ export function RecipeFeature({
             <div className="recipe-cover">
               <Visual
                 image={entry.image}
+                context="recipe"
                 alt={
                   entry.image.src ? entry.recipe.imageAlt : entry.recipe.title
                 }
@@ -194,7 +196,7 @@ export function RecipeFeature({
               <p>{entry.recipe.description}</p>
               <Link
                 className="button"
-                href={`/${market}/recetas/${entry.recipe.id}`}
+                href={recipePath(market, entry.recipe.id)}
               >
                 Leer receta →
               </Link>

@@ -177,6 +177,7 @@ export function liveItem(data: MarketData, id: string) {
 export const liveItems = (data: MarketData) =>
   data.products.flatMap((product) => liveItem(data, product.id) ?? []);
 export const isAvailable = (data: MarketData, id: string, offer: string) =>
+  liveItem(data, id)?.availability !== "Agotado" &&
   !!liveItem(data, id)?.offers.some((entry) => entry.id === offer) &&
   inventoryRecord(data, id, offer).stock !== 0;
 export const publishedRecipes = (data: MarketData) =>
