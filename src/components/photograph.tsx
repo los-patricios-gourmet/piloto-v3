@@ -4,12 +4,9 @@ import path from "node:path";
 const allowLocal = process.env.LP_LOCAL_PHOTOS === "1" && !process.env.VERCEL;
 const fallback: Record<string, string> = {
   "caviar-lata": "caviar",
-  "caviar-perlas": "caviar",
   "chica-caviar": "caviar",
   "foie-entero": "foie-gras",
   foie: "foie-gras",
-  torchon: "foie-gras",
-  "torchon-mesa": "foie-gras",
   trufa: "trufas",
   "trufa-congelada": "trufas",
   "trufa-pasta": "trufas",
@@ -24,11 +21,15 @@ export function photo(image: string) {
       small: fs.existsSync(path.join(process.cwd(), "public", small))
         ? small
         : undefined,
-      illustrative: false,
+      sourceWidth: 1500,
+      illustrative: !image.startsWith("logo-"),
     };
   }
+  const category = fallback[image];
   return {
-    src: fallback[image] ? `/images/${fallback[image]}-piloto.png` : null,
+    src: category ? `/images/${category}-review-1280.webp` : null,
+    small: category ? `/images/${category}-review-640.webp` : undefined,
+    sourceWidth: 1280,
     illustrative: true,
   };
 }

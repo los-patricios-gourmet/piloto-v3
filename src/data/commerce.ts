@@ -125,6 +125,26 @@ export function priceText(market: Market, price: number | null) {
         maximumFractionDigits: 0,
       }).format(price);
 }
+export function minimumPrice(offers: Offer[]) {
+  return offers.reduce<number | null>(
+    (minimum, offer) =>
+      offer.price === null
+        ? minimum
+        : minimum === null
+          ? offer.price
+          : Math.min(minimum, offer.price),
+    null,
+  );
+}
+export function startingPrice(market: Market, offers: Offer[]) {
+  const minimum = minimumPrice(offers);
+  return (
+    (minimum !== null &&
+    offers.some((offer) => offer.price !== null && offer.price !== minimum)
+      ? "Desde "
+      : "") + priceText(market, minimum)
+  );
+}
 export function suggest(offer: Offer, guests: number, grams: number) {
   const total = guests * grams;
   const quantity = offer.grams

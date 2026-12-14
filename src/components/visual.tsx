@@ -1,6 +1,7 @@
 export type Photo = {
   src: string | null;
   small?: string;
+  sourceWidth?: number;
   illustrative: boolean;
 };
 export function Visual({
@@ -21,16 +22,22 @@ export function Visual({
       <div
         className="photo-placeholder"
         role="img"
-        aria-label="Fotografía pendiente"
+        aria-label={alt + " · imagen sin publicar"}
       >
-        <span>Fotografía pendiente</span>
+        <span>
+          <small>Los Patricios Gourmet</small>
+          <em>{alt}</em>
+          <small>Imagen por confirmar</small>
+        </span>
       </div>
     );
   return (
     <img
       src={image.src}
       srcSet={
-        image.small ? `${image.small} 640w, ${image.src} 1500w` : undefined
+        image.small
+          ? `${image.small} 640w, ${image.src} ${image.sourceWidth ?? 1500}w`
+          : undefined
       }
       sizes={image.small ? "(max-width: 680px) 100vw, 60vw" : undefined}
       alt={image.illustrative ? `${alt} · imagen ilustrativa` : alt}
