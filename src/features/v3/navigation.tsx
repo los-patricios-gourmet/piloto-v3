@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/route-motion";
 import { Chapter } from "@/components/chapter";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";

@@ -114,6 +114,129 @@
   margin: 0.65rem 0;
   font-weight: 700;
 }
+
+.opening {
+  z-index: 50;
+  cursor: pointer;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #17364b, var(--night) 72%);
+}
+.opening::before,
+.opening::after {
+  content: "";
+  position: absolute;
+  width: min(72vw, 600px);
+  aspect-ratio: 1;
+  border: 1px solid #d9c79d40;
+  border-radius: 50%;
+  animation: signature-orbit 1.45s var(--ease) both;
+  pointer-events: none;
+}
+.opening::after {
+  width: min(57vw, 420px);
+  animation-delay: 0.16s;
+  border-style: dashed;
+}
+.opening-mark {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.opening-mark span {
+  animation: signature-orbit 1s 0.55s var(--ease) both;
+}
+.opening-mark button {
+  display: block;
+  margin: 1rem auto 0;
+  padding: 0.4rem;
+  text-decoration: underline;
+  color: var(--gold);
+}
+@keyframes signature-orbit {
+  from {
+    transform: scale(0.62) rotate(-20deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  background: var(--night);
+  visibility: hidden;
+}
+.route-curtain span {
+  width: min(38vw, 15rem);
+  border-top: 1px solid var(--gold);
+}
+.route-curtain:is([data-phase="leave"], [data-phase="enter"]) {
+  visibility: visible;
+}
+.route-curtain[data-phase="leave"] {
+  animation: curtain-close 0.185s var(--ease) both;
+}
+.route-curtain[data-phase="enter"] {
+  animation: curtain-open 0.4s var(--ease) both;
+}
+.route-curtain[data-composition="market"] {
+  background: #153c49;
+  --closed: inset(0 100% 0 0);
+}
+.route-curtain:is([data-composition="arrival"], [data-composition="recipe"]) {
+  --closed: inset(100% 0 0);
+}
+.route-curtain[data-composition="product"] {
+  --closed: inset(50% 0);
+}
+.route-curtain[data-composition="advisor"] {
+  --closed: inset(0 45% 0 55%);
+}
+.route-curtain[data-composition="checkout"] {
+  --closed: inset(0 0 0 100%);
+}
+.route-curtain[data-composition="collection"] {
+  background: #1d2d3f;
+}
+.route-stage[data-phase="leave"] {
+  animation: route-depart 0.185s ease both;
+}
+@keyframes route-depart {
+  to {
+    opacity: 0.64;
+    transform: translateY(-0.3rem);
+  }
+}
+@keyframes curtain-close {
+  from {
+    clip-path: var(--closed, inset(0 0 100%));
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes curtain-open {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: var(--closed, inset(0 0 100%));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-curtain {
+    display: none;
+  }
+  .route-stage[data-phase="leave"] {
+    animation: none;
+  }
+}
 @media (max-width: 680px) {
   .story-edit,
   .story-followup,

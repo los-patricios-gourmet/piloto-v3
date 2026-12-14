@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/route-motion";
 import { Chapter } from "@/components/chapter";
 import { notFound } from "next/navigation";
 import { findItem, isMarket, recipes } from "@/data/commerce";

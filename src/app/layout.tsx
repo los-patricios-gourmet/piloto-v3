@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { logoAsset } from "@/components/photograph";
 import { BasketProvider } from "@/features/v3/basket";
+import { RouteMotion } from "@/components/route-motion";
 import { Opening } from "@/features/v3/entrance";
 import "./v3.css";
 import "./v31.css";
@@ -26,7 +27,7 @@ export default function RootLayout({
         </a>
         <BasketProvider>
           <Opening logo={logoAsset()} />
-          {children}
+          <RouteMotion>{children}</RouteMotion>
         </BasketProvider>
       </body>
     </html>

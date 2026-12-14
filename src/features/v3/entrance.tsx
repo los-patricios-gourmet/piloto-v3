@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/route-motion";
 import { useEffect, useRef, useState } from "react";
 import {
   AnimatePresence,
@@ -10,6 +10,7 @@ import {
 import { startingPrice, type Item, type Market } from "@/data/commerce";
 import { Visual, type Photo } from "@/components/visual";
 
+const OPENING_DURATION = 2800;
 export function Opening({ logo }: { logo: string }) {
   const [visible, setVisible] = useState(false);
   const started = useRef(false);
@@ -24,7 +25,7 @@ export function Opening({ logo }: { logo: string }) {
     }
     setVisible(true);
     document.documentElement.classList.add("brand-opening");
-    const timeout = setTimeout(() => setVisible(false), 390);
+    const timeout = setTimeout(() => setVisible(false), OPENING_DURATION - 480);
     const dismiss = () => setVisible(false);
     window.addEventListener("keydown", dismiss, { once: true });
     return () => {
@@ -42,9 +43,9 @@ export function Opening({ logo }: { logo: string }) {
       {visible && (
         <motion.div
           className="opening"
-          aria-hidden="true"
+          onClick={() => setVisible(false)}
           exit={{ clipPath: "inset(0 0 100% 0)" }}
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="opening-mark">
             <motion.img
@@ -52,9 +53,12 @@ export function Opening({ logo }: { logo: string }) {
               alt=""
               initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
               animate={{ opacity: 1, clipPath: "inset(0 0% 0 0)" }}
-              transition={{ duration: 0.38 }}
+              transition={{ duration: 0.82, delay: 0.28 }}
             />
             <span>Chile · Perú</span>
+            <button type="button" onClick={() => setVisible(false)}>
+              Saltar introducción
+            </button>
           </div>
         </motion.div>
       )}

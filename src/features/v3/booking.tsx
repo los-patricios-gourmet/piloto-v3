@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/route-motion";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {

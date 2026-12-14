@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/route-motion";
 import { photo, logoAsset } from "@/components/photograph";
 import { Visual } from "@/components/visual";
 export default function Entry() {

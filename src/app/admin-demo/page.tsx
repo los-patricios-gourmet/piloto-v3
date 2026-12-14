@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/route-motion";
 import { assortment, marketNames, priceText, recipes } from "@/data/commerce";
 export default function Page() {
   return (
