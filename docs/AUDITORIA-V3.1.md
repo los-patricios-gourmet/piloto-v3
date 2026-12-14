@@ -23,6 +23,8 @@ Con movimiento reducido se omiten las entradas CSS y los desplazamientos decorat
 
 ## Evidencias y QA
 
+Resultado final de Playwright: 10 de 10, sin pruebas fallidas, omitidas ni intermitentes. El resultado está en `v31-evidence/playwright.json`. Un recorrido adicional en Chrome sobre el export comprobó los tres precios del caviar chileno, los cuatro formatos peruanos sin precio, Torchon por cotizar, el rechazo de unidades fraccionarias, el carrito lateral, el foco al avanzar y retroceder en checkout y el menú móvil. Guardó capturas de estos últimos flujos y `verification-extra.txt`.
+
 Las capturas están en la carpeta hermana `v31-evidence`. `before/` guarda las 41 rutas en dos anchos. `after/` guarda 22 superficies a 390 y 1440 px y 16 fotogramas de las coreografías. `local-photos/` contiene las dos homes con fotos suministradas en móvil y escritorio y es de uso local.
 
 El barrido automatizado comprobó 41 rutas HTML, 328 visitas a 320, 375, 390, 430, 768, 1024, 1440 y 1920 px y ocho diapositivas del export público. `report.json` registra los problemas, la inspección de archivos y las muestras temporales de CSS. Node 22.15.0, Chrome y Playwright. El clon aislado completó `npm ci`, compilación y tipado con `VERCEL=1`. Se revisó el árbol de `out/` para verificar que excluye las referencias y fotos privadas. Quedan pendientes Safari en iPhone y lector de pantalla.
