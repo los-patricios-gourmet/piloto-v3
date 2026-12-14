@@ -1,5 +1,7 @@
 # Recursos visuales V3
 
+En `fixes`, el [inventario por fotografía](docs/fotografias-v31.json) registra origen, licencia, correspondencia y destino. El export de revisión usa derivados WebP de las imágenes ilustrativas ya versionadas. Los originales suministrados se prueban en local mientras se confirma su publicación.
+
 | Grupo                    | Recursos del ZIP                                                                                                                 | Uso                                                                                                                         |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | Identidad                | logo-los-patricios, logo-firma-los-patricios                                                                                     | Logotipo de cabecera, portada y preloader. Firma disponible como referencia corporativa.                                    |

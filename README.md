@@ -1,5 +1,7 @@
 # Los Patricios Gourmet · Piloto V3
 
+La rama `fixes` contiene la V3.1. Consulta [auditoría y entrega](docs/AUDITORIA-V3.1.md) y [trazabilidad](docs/TRAZABILIDAD-V3.1.md).
+
 Frontend gastronómico multimercado para Perú y Chile. Incluye catálogo, fichas, recetas, asesor de porciones, carrito, checkout de demostración e información corporativa. Los precios de Chile provienen del material comercial aportado y su vigencia debe confirmarse. En Perú se muestran opciones de consulta.
 
 ## Ejecutar

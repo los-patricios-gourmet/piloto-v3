@@ -1,0 +1,527 @@
+[
+  {
+    "id": "abridor-dorado-uraqi",
+    "file": "abridor-dorado-uraqi.png",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Referencia Uraqi",
+    "uses": ["Referencia para galería o contenido editorial"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "angus",
+    "file": "angus.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Angus"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "caviar-lata",
+    "file": "caviar-lata.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": [
+      "Producto Caviar",
+      "Receta Blinis con crème fraîche y caviar Uraqi",
+      "Hero Chile / caviar"
+    ],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "caviar-perlas",
+    "file": "caviar-perlas.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Referencia para galería o contenido editorial"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "caviar",
+    "file": "caviar.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Referencia para galería o contenido editorial"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "chica-caviar",
+    "file": "chica-caviar.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Hero Perú / caviar"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "confit-mesa",
+    "file": "confit-mesa.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Referencia para galería o contenido editorial"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "confit-plato",
+    "file": "confit-plato.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Confit de pato", "Hero Chile / confit"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "confit",
+    "file": "confit.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Referencia para galería o contenido editorial"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "cucharitas-nacar",
+    "file": "cucharitas-nacar.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "CC BY 2.0 indicada en prototipo; verificar procedencia antes de publicar",
+    "credit": "THOR, recorte de Saibo, ajuste de tamaño; https://commons.wikimedia.org/wiki/File:Caviar_spoon_black.jpg",
+    "uses": ["Producto Accesorios para caviar"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "foie-entero",
+    "file": "foie-entero.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Foie gras entero crudo"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "foie",
+    "file": "foie.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Escalopas de foie gras"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "logo-firma-los-patricios",
+    "file": "logo-firma-los-patricios.webp",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Identidad corporativa"],
+    "illustrative": "Identidad original",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "logo-los-patricios",
+    "file": "logo-los-patricios.webp",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Identidad corporativa"],
+    "illustrative": "Identidad original",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "magret-dorado",
+    "file": "magret-dorado.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Magret ahumado", "Hero Chile / ahumado"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "magret-plato",
+    "file": "magret-plato.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Receta Magret con compota de frutos rojos"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "magret",
+    "file": "magret.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Magret de pato"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "pato-entero",
+    "file": "pato-entero.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Pato entero", "Hero Chile / pato"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "persona-degustando",
+    "file": "persona-degustando.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Hero Chile / magret"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "piernas-pollo",
+    "file": "piernas-pollo.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Piernitas de pollo ABF"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "plato",
+    "file": "plato.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Referencia para galería o contenido editorial"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "pollo",
+    "file": "pollo.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Referencia para galería o contenido editorial"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "torchon-mesa",
+    "file": "torchon-mesa.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": [
+      "Receta Torchon, brioche y compota de manzana",
+      "Hero Chile / torchon"
+    ],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "torchon",
+    "file": "torchon.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Torchon de foie gras"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "trufa-congelada",
+    "file": "trufa-congelada.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Trufa congelada", "Hero Perú / congelada"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "trufa-pasta",
+    "file": "trufa-pasta.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Receta Pasta con mantequilla y trufa", "Hero Perú / fresca"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "trufa",
+    "file": "trufa.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Trufa fresca"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "wagyu",
+    "file": "wagyu.jpg",
+    "origin": "ZIP de la clienta",
+    "authorization": "Pendiente para publicación",
+    "credit": "Autoría por confirmar",
+    "uses": ["Producto Wagyu", "Receta Wagyu con ensalada de hojas y cítricos"],
+    "illustrative": "Suministrada, correspondencia comercial no certificada",
+    "destination": "Revisión local"
+  },
+  {
+    "id": "shutterstock_1067753945 (1)",
+    "file": "shutterstock_1067753945 (1).jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "50e93eec10ca1d0abacfc14f42296ffbb8b202fe04be436562422251b7f78c40"
+  },
+  {
+    "id": "shutterstock_1067753945 (2)",
+    "file": "shutterstock_1067753945 (2).jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "50e93eec10ca1d0abacfc14f42296ffbb8b202fe04be436562422251b7f78c40"
+  },
+  {
+    "id": "shutterstock_1067753945",
+    "file": "shutterstock_1067753945.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "50e93eec10ca1d0abacfc14f42296ffbb8b202fe04be436562422251b7f78c40"
+  },
+  {
+    "id": "shutterstock_1250464048",
+    "file": "shutterstock_1250464048.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "a528cb0dfe76ae0dda29e896b2152123aa9ef5fca5e4c9c85f8e39c69c40b865"
+  },
+  {
+    "id": "shutterstock_1290033436",
+    "file": "shutterstock_1290033436.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "96991e732b357d782d6f6de01d1eb9bbd1ebc5bea3e6d0c9c976125913f0a226"
+  },
+  {
+    "id": "shutterstock_165527030 (1)",
+    "file": "shutterstock_165527030 (1).jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "8d0739398111520c7aabd60de66cb6090a96c029cf6536b540364c178d6fa8d9"
+  },
+  {
+    "id": "shutterstock_165527030",
+    "file": "shutterstock_165527030.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "8d0739398111520c7aabd60de66cb6090a96c029cf6536b540364c178d6fa8d9"
+  },
+  {
+    "id": "shutterstock_1879965247",
+    "file": "shutterstock_1879965247.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "645e1802622694631cd3ebd6ddd6a831f97d7d2a89105005a2b89601edd22cf3"
+  },
+  {
+    "id": "shutterstock_2234004477",
+    "file": "shutterstock_2234004477.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "1978ff66f77b4c6aefac9e82e39ab75581b5695d46b9884d0057c58b9d6d306f"
+  },
+  {
+    "id": "shutterstock_2379101981",
+    "file": "shutterstock_2379101981.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "336698c9eb3369b277b964d87db45bc1725251cdd82a119e92f49a070769ea24"
+  },
+  {
+    "id": "shutterstock_2382662209",
+    "file": "shutterstock_2382662209.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "6f6a371565826aed0ddc976b1a01e852ad08032dce98a5301a2f4e48748c97f3"
+  },
+  {
+    "id": "shutterstock_2404022219 (1)",
+    "file": "shutterstock_2404022219 (1).jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "d5ef739b3c8eecd931b2b2d53c859366778fbb2c04f09d55dfa3da0dfcb922e4"
+  },
+  {
+    "id": "shutterstock_2404022219",
+    "file": "shutterstock_2404022219.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "d5ef739b3c8eecd931b2b2d53c859366778fbb2c04f09d55dfa3da0dfcb922e4"
+  },
+  {
+    "id": "shutterstock_2489274481",
+    "file": "shutterstock_2489274481.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "d0273690552fb9d5ca91bfdbf4b5d5c07194f6527c72306cd322a3ec63d889d4"
+  },
+  {
+    "id": "shutterstock_2504758587",
+    "file": "shutterstock_2504758587.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "9eaf0f43c89e712e094962de7cf70730f98dd298df4ce862fa1a22f334d57b46"
+  },
+  {
+    "id": "shutterstock_2561980473-2",
+    "file": "shutterstock_2561980473-2.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "b08a5ffa8cf2d6a0970e922dc34cef71c3d777d8c00b06ade0ee98fad5b6886f"
+  },
+  {
+    "id": "shutterstock_603399347",
+    "file": "shutterstock_603399347.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "ad3a72ca2af1177ae1a4a141affc0c6dac634be7b47cfbf01f22a40159cd373c"
+  },
+  {
+    "id": "stock-photo-duck-leg-confit-berry-sauce-poultry-meat-eating-cooking-appetizer-meal-food-snack-on-the-table-copy-2382662209",
+    "file": "stock-photo-duck-leg-confit-berry-sauce-poultry-meat-eating-cooking-appetizer-meal-food-snack-on-the-table-copy-2382662209.jpg",
+    "origin": "Fotos adicionales suministradas",
+    "authorization": "Pendiente para publicación",
+    "credit": "Nombre de archivo identifica Shutterstock; autoría por confirmar",
+    "uses": ["Referencia sin asignación comercial"],
+    "illustrative": "Referencia",
+    "destination": "Archivo local",
+    "sha256": "9d10d71ec1cbdb77a2c27a72d5b1c64401f892f8396ed8ac8d2224129ab4c79e"
+  },
+  {
+    "id": "caviar-review",
+    "file": "caviar-review-{640,1280}.webp",
+    "origin": "Imagen ilustrativa versionada en V3",
+    "authorization": "Recurso preexistente de revisión; no acredita fotografía comercial",
+    "credit": "Recurso del piloto",
+    "uses": ["Export de revisión, según asociación en photograph.tsx"],
+    "illustrative": "Ilustrativa",
+    "destination": "Git / out"
+  },
+  {
+    "id": "foie-gras-review",
+    "file": "foie-gras-review-{640,1280}.webp",
+    "origin": "Imagen ilustrativa versionada en V3",
+    "authorization": "Recurso preexistente de revisión; no acredita fotografía comercial",
+    "credit": "Recurso del piloto",
+    "uses": ["Export de revisión, según asociación en photograph.tsx"],
+    "illustrative": "Ilustrativa",
+    "destination": "Git / out"
+  },
+  {
+    "id": "trufas-review",
+    "file": "trufas-review-{640,1280}.webp",
+    "origin": "Imagen ilustrativa versionada en V3",
+    "authorization": "Recurso preexistente de revisión; no acredita fotografía comercial",
+    "credit": "Recurso del piloto",
+    "uses": ["Export de revisión, según asociación en photograph.tsx"],
+    "illustrative": "Ilustrativa",
+    "destination": "Git / out"
+  },
+  {
+    "id": "wagyu-review",
+    "file": "wagyu-review-{640,1280}.webp",
+    "origin": "Imagen ilustrativa versionada en V3",
+    "authorization": "Recurso preexistente de revisión; no acredita fotografía comercial",
+    "credit": "Recurso del piloto",
+    "uses": ["Export de revisión, según asociación en photograph.tsx"],
+    "illustrative": "Ilustrativa",
+    "destination": "Git / out"
+  }
+]
