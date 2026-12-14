@@ -3,11 +3,9 @@ test("Precios desde, variantes, catálogo persistente y carrito vacío", async (
   page,
 }) => {
   await page.goto("/cl/catalogo/?q=foie&orden=price");
-  const foie = page
-    .locator("article")
-    .filter({
-      has: page.getByRole("heading", { name: "Foie gras A", exact: true }),
-    });
+  const foie = page.locator("article").filter({
+    has: page.getByRole("heading", { name: "Foie gras A", exact: true }),
+  });
   await expect(foie.locator(".item-price")).toHaveText("Desde $55.000");
   await foie.getByRole("link", { name: "Ver Foie gras A" }).click();
   await expect(page.locator(".product-price")).toContainText("$95.000");
@@ -74,7 +72,9 @@ test("Home, contexto del asesor y movimiento por capítulos", async ({
     );
   }
   await planner.getByRole("link", { name: "Continuar al asesor" }).click();
-  await expect(page.getByLabel("Producto")).toHaveValue("caviar");
+  await expect(
+    page.getByRole("combobox", { name: "Producto", exact: true }),
+  ).toHaveValue("caviar");
   await page.getByRole("button", { name: "Continuar" }).click();
   await expect(
     page.getByRole("heading", { name: "Ajusta las porciones" }),

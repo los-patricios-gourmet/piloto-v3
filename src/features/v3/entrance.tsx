@@ -1,7 +1,12 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useIsPresent,
+  useReducedMotion,
+} from "motion/react";
 import { startingPrice, type Item, type Market } from "@/data/commerce";
 import { Visual, type Photo } from "@/components/visual";
 
@@ -64,6 +69,18 @@ export type Slide = {
   position?: string;
   fit?: string;
 };
+function SlideContent({ children }: { children: React.ReactNode }) {
+  const present = useIsPresent();
+  return (
+    <div
+      className="slide-content"
+      aria-hidden={!present || undefined}
+      inert={!present || undefined}
+    >
+      {children}
+    </div>
+  );
+}
 export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -132,7 +149,7 @@ export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
               open: {
                 opacity: 1,
                 x: 0,
-                clipPath: reduced ? "none" : "inset(0 0 0 0)",
+                clipPath: "inset(0 0 0 0)",
               },
               out: (d: number) => ({ opacity: 0, x: reduced ? 0 : d * -18 }),
             }}
@@ -144,21 +161,26 @@ export function Hero({ market, slides }: { market: Market; slides: Slide[] }) {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            <Visual
-              image={slide.image}
-              alt={slide.alt}
-              eager={index === 0}
-              fit={slide.fit}
-              position={slide.position}
-            />
-            <div className="hero-caption">
-              <div>
-                <Link href={`/${market}/producto/${slide.item.id}`}>
-                  {slide.item.title}
-                </Link>
-                <small>{startingPrice(market, slide.item.offers)}</small>
+            <SlideContent>
+              <Visual
+                image={slide.image}
+                alt={slide.alt}
+                eager={index === 0}
+                fit={slide.fit}
+                position={slide.position}
+              />
+              <div className="hero-caption">
+                <div>
+                  <Link href={`/${market}/producto/${slide.item.id}`}>
+                    {slide.item.title}
+                  </Link>
+                  <small>
+                    {startingPrice(market, slide.item.offers)}
+                    {slide.image.illustrative && <> · Imagen ilustrativa</>}
+                  </small>
+                </div>
               </div>
-            </div>
+            </SlideContent>
           </motion.div>
         </AnimatePresence>
         <div className="hero-controls" hidden={slides.length < 2}>

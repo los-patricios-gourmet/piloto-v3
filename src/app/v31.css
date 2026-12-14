@@ -102,6 +102,15 @@ body {
 .hero-v3[data-market="pe"] .hero-media {
   border-radius: 2px 48% 48% 2px / 2px 16% 16% 2px;
 }
+.slide-content {
+  position: absolute;
+  inset: 0;
+}
+.slide-content > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .hero-frame {
   will-change: transform;
   min-width: 0;
