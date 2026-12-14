@@ -137,7 +137,12 @@ export function RecipeFeature({
   market: Market;
   entries: { recipe: Recipe; image: Photo }[];
 }) {
-  const [index, setIndex] = useState(0);
+  const [index, setIndex] = useState(() =>
+    Math.max(
+      0,
+      entries.findIndex((entry) => entry.image.src),
+    ),
+  );
   const entry = entries[index];
   return (
     <Chapter kind="recipe" className="recipe-feature band">
@@ -163,7 +168,12 @@ export function RecipeFeature({
             transition={{ duration: 0.18 }}
           >
             <div className="recipe-cover">
-              <Visual image={entry.image} alt={entry.recipe.imageAlt} />
+              <Visual
+                image={entry.image}
+                alt={
+                  entry.image.src ? entry.recipe.imageAlt : entry.recipe.title
+                }
+              />
             </div>
             <div className="recipe-words">
               <h3>{entry.recipe.title}</h3>
