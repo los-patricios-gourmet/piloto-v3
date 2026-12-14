@@ -37,6 +37,7 @@ export function Visual({
     return (
       <div
         className="photo-placeholder"
+        data-photo-id={image.id}
         role="img"
         aria-label={alt + " · imagen sin publicar"}
       >
@@ -49,6 +50,7 @@ export function Visual({
     );
   return (
     <img
+      data-photo-id={image.id}
       src={image.src}
       srcSet={
         image.small

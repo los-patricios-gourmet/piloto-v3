@@ -117,6 +117,7 @@
 
 .opening {
   z-index: 50;
+  pointer-events: auto;
   cursor: pointer;
   overflow: hidden;
   background: radial-gradient(ellipse at center, #17364b, var(--night) 72%);

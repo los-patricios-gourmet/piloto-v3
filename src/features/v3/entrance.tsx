@@ -27,8 +27,10 @@ export function Opening({ logo }: { logo: string }) {
     setVisible(true);
     document.documentElement.classList.add("brand-opening");
     const timeout = setTimeout(() => setVisible(false), OPENING_DURATION - 480);
-    const dismiss = () => setVisible(false);
-    window.addEventListener("keydown", dismiss, { once: true });
+    const dismiss = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setVisible(false);
+    };
+    window.addEventListener("keydown", dismiss);
     return () => {
       clearTimeout(timeout);
       document.documentElement.classList.remove("brand-opening");
