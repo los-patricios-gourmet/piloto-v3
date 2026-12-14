@@ -17,6 +17,7 @@ export function photo(image: string) {
   if (allowLocal && fs.existsSync(path.join(process.cwd(), "public", src))) {
     const small = `/client-local/${image}-sm.webp`;
     return {
+      id: image,
       src,
       small: fs.existsSync(path.join(process.cwd(), "public", small))
         ? small
@@ -27,6 +28,7 @@ export function photo(image: string) {
   }
   const category = fallback[image];
   return {
+    id: image,
     src: category ? `/images/${category}-review-1280.webp` : null,
     small: category ? `/images/${category}-review-640.webp` : undefined,
     sourceWidth: 1280,

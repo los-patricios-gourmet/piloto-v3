@@ -20,7 +20,15 @@ const normalize = (value: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase();
-export function ItemCard({ market, card }: { market: Market; card: Card }) {
+export function ItemCard({
+  market,
+  card,
+  catalogue = false,
+}: {
+  market: Market;
+  card: Card;
+  catalogue?: boolean;
+}) {
   const { item, image } = card;
   const { change, open } = useBasket();
   const offer = item.offers[0];
@@ -28,7 +36,11 @@ export function ItemCard({ market, card }: { market: Market; card: Card }) {
   return (
     <article className="item-card">
       <Link className="item-photo" href={path} aria-label={`Ver ${item.title}`}>
-        <Visual image={image} alt={item.title} />
+        <Visual
+          image={image}
+          alt={item.title}
+          context={catalogue ? "catalog" : "home"}
+        />
       </Link>
       <p className="kicker">{item.category}</p>
       <h3>
@@ -191,7 +203,7 @@ export function Catalogue({
               exit={{ opacity: 0, scale: 0.98 }}
               transition={{ duration: 0.22 }}
             >
-              <ItemCard market={market} card={card} />
+              <ItemCard market={market} card={card} catalogue />
             </motion.div>
           ))}
         </AnimatePresence>

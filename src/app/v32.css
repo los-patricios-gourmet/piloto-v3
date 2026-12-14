@@ -89,6 +89,27 @@
   height: 1.1rem;
   flex: none;
 }
+.catalogue .item-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 0.8rem 0.8rem 0.2rem 0.2rem;
+}
+.catalogue .item-card {
+  height: auto;
+  gap: 0.35rem;
+}
+.catalogue .item-card :is(h3, p) {
+  margin: 0;
+}
+.catalogue .item-card h3 {
+  font-size: clamp(1.58rem, 2.7vw, 2.7rem);
+}
+.catalogue .item-card .text-button {
+  align-self: flex-start;
+  margin-top: 0.4rem;
+}
+.catalogue .item-photo img[style*="contain"] {
+  padding: 0.5rem;
+}
 .planner-error {
   margin: 0.65rem 0;
   font-weight: 700;

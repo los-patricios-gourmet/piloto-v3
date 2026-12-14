@@ -1,4 +1,11 @@
+import {
+  initialFrame,
+  type PhotoContext,
+  type PhotoFrame,
+} from "@/data/photo-frame";
+
 export type Photo = {
+  id?: string;
   src: string | null;
   small?: string;
   sourceWidth?: number;
@@ -10,13 +17,20 @@ export function Visual({
   eager,
   position,
   fit,
+  context,
+  frame,
 }: {
   image: Photo;
   alt: string;
   eager?: boolean;
   position?: string;
   fit?: string;
+  context?: PhotoContext;
+  frame?: PhotoFrame;
 }) {
+  const crop =
+    frame ??
+    (context && image.id ? initialFrame(image.id, context) : undefined);
   if (!image.src)
     return (
       <div
@@ -40,12 +54,17 @@ export function Visual({
           : undefined
       }
       sizes={image.small ? "(max-width: 680px) 100vw, 60vw" : undefined}
-      alt={image.illustrative ? `${alt} · imagen ilustrativa` : alt}
+      alt={
+        image.illustrative
+          ? `${crop?.alt || alt} · imagen ilustrativa`
+          : crop?.alt || alt
+      }
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
       style={{
-        objectPosition: position,
-        objectFit: fit === "contain" ? "contain" : undefined,
+        objectPosition:
+          position ?? (crop ? `${crop.x}% ${crop.y}%` : undefined),
+        objectFit: fit === "contain" || fit === "cover" ? fit : crop?.fit,
       }}
     />
   );
