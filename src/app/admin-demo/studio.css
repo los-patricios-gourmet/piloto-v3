@@ -1,0 +1,414 @@
+.studio {
+  --studio-ink: #172b3b;
+  --studio-border: #d7dcd5;
+  --studio-accent: #876434;
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  min-height: 100svh;
+  background: #f0f1e9;
+  color: var(--studio-ink);
+  font-size: 0.93rem;
+}
+.studio[data-collapsed="true"] {
+  grid-template-columns: 5.4rem minmax(0, 1fr);
+}
+.studio-sidebar {
+  background: #112b3a;
+  padding: 1.1rem;
+  color: #e9e8dd;
+  min-width: 0;
+}
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0.25rem 0 1rem;
+}
+.studio-brand > span {
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  flex: none;
+  aspect-ratio: 1;
+  border: 1px solid #c7a970;
+  border-radius: 50%;
+  color: #e5c992;
+  font: 1.1rem var(--display);
+}
+.studio-brand small,
+.studio-product small {
+  display: block;
+}
+.studio-sidebar button {
+  color: inherit;
+}
+.studio-toggle {
+  font-size: 0.8rem;
+  border-bottom: 1px solid #ffffff40;
+  text-align: left;
+  padding: 0 0 0.4rem;
+}
+.studio-nav-group {
+  display: grid;
+  gap: 0.15rem;
+  margin-block: 1rem;
+}
+.studio-nav-group small {
+  padding-left: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #d6c29b;
+}
+.studio-nav-group button {
+  border-radius: 0.45rem;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.53rem 0.55rem;
+  text-align: left;
+  transition: background 0.15s;
+}
+.studio-nav-group button:hover,
+.studio-nav-group button[aria-current] {
+  background: #2e4a57;
+}
+.studio-nav-group svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.studio[data-collapsed="true"]
+  :is(
+    .studio-brand div,
+    .studio-nav-group small,
+    .studio-nav-group button span
+  ) {
+  display: none;
+}
+.studio-main {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 3.2rem);
+}
+.studio h1 {
+  font-size: clamp(2.3rem, 5vw, 4.8rem);
+}
+.studio h2 {
+  font-size: clamp(1.3rem, 2.2vw, 2rem);
+  margin: 0 0 0.5rem;
+}
+.studio h3 {
+  font-size: 1.25rem;
+}
+.studio :is(label, legend) {
+  font-weight: 700;
+}
+.studio-top,
+.studio-heading,
+.studio-tools,
+.studio-pages,
+.studio-dialog header,
+.studio-dialog footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem 1.4rem;
+}
+.studio-top {
+  border-bottom: 1px solid var(--studio-border);
+  padding-bottom: 1rem;
+}
+.studio-top p {
+  margin: 0;
+  font-size: 0.84rem;
+}
+.studio-heading {
+  padding: 1.4rem 0 0.9rem;
+}
+.studio-tag {
+  color: #725329;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.studio-content {
+  animation: studio-appear 0.22s ease both;
+}
+@keyframes studio-appear {
+  from {
+    opacity: 0.7;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.studio-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 0.7rem;
+  margin: 0.65rem 0 1rem;
+}
+.studio-metrics article,
+.studio-panel {
+  background: #fcfbf5;
+  border: 1px solid var(--studio-border);
+  border-radius: 0.7rem;
+}
+.studio-metrics article {
+  padding: 0.9rem;
+  border-top: 3px solid #a68c61;
+}
+.studio-metrics strong {
+  display: block;
+  font-size: 1.65rem;
+  line-height: 1.1;
+}
+.studio-metrics span {
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.studio-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.studio-chart,
+.studio-tools,
+.studio-pages {
+  padding: 1rem;
+}
+.studio-chart ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.studio-chart li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.7rem;
+  border-bottom: 1px solid var(--studio-border);
+  padding: 0.45rem 0;
+}
+.studio-chart li > span:first-child {
+  flex: 1 1 8rem;
+}
+.studio-chart meter {
+  width: min(100%, 8rem);
+  accent-color: #436977;
+}
+.studio-scroll {
+  overflow: auto;
+}
+.studio table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+.studio :is(td, th) {
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-top: 1px solid var(--studio-border);
+}
+.studio th {
+  background: #e9ede4;
+  font-size: 0.82rem;
+}
+.studio td {
+  min-width: 6rem;
+}
+.studio-empty {
+  margin: 1rem;
+}
+.studio-product {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 10rem;
+}
+.studio-thumb {
+  flex: none;
+  width: 3.7rem;
+  background: #e1dfd0;
+  border-radius: 0.3rem;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+.studio-frame {
+  width: 100%;
+  overflow: hidden;
+  background: #e1dfd0;
+}
+.studio :is(.studio-thumb, .studio-frame) > * {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.studio-thumb .photo-placeholder span {
+  display: none;
+}
+.studio-status {
+  background: #e6ece1;
+  border-radius: 2rem;
+  padding: 0.2rem 0.58rem;
+  display: inline-block;
+  font-size: 0.85rem;
+}
+.studio :is(input:not([type="checkbox"]), select, textarea) {
+  display: block;
+  width: 100%;
+  padding: 0.48rem 0.55rem;
+  border: 1px solid #aeb9b4;
+  border-radius: 0.36rem;
+  background: #fffdf8;
+  color: inherit;
+}
+.studio :is(input, textarea, select):focus-visible,
+.studio button:focus-visible {
+  outline: 2px solid #9a7131;
+  outline-offset: 2px;
+}
+.studio-main button {
+  border: 1px solid #aeb9b4;
+  color: inherit;
+  border-radius: 0.35rem;
+  padding: 0.4rem 0.65rem;
+}
+.studio-main button:hover {
+  border-color: #486574;
+  background: #edf0e9;
+}
+.studio-main button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.studio-main .studio-primary {
+  background: #213e4b;
+  color: white;
+  border-color: transparent;
+}
+.studio-main .studio-primary:hover {
+  background: #315864;
+}
+.studio-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(95vw, 39rem);
+  max-height: 90svh;
+  padding: 1.25rem;
+  border: 1px solid var(--studio-border);
+  background: #fcfbf5;
+  color: var(--studio-ink);
+  border-radius: 0.7rem;
+}
+.studio-dialog[open] {
+  animation: studio-appear 0.19s ease both;
+}
+.studio-dialog::backdrop {
+  background: #101f2c82;
+}
+.studio-dialog.studio-side {
+  margin: 0 0 0 auto;
+  width: min(100vw, 41rem);
+  max-height: 100svh;
+  height: 100svh;
+  border-radius: 0;
+}
+.studio-dialog form {
+  display: grid;
+  gap: 0.8rem;
+}
+.studio-dialog header {
+  border-bottom: 1px solid var(--studio-border);
+  padding: 0 0 0.55rem;
+  margin: 0 0 0.8rem;
+}
+.studio-dialog footer {
+  justify-content: flex-end;
+  border-top: 1px solid var(--studio-border);
+  padding-top: 0.75rem;
+}
+.studio-dialog fieldset {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  border: 1px solid var(--studio-border);
+}
+.studio-check {
+  display: flex;
+  gap: 0.55rem;
+}
+.studio-ordered li {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0.2rem 0;
+}
+.studio-ordered li span {
+  flex: 1;
+}
+.studio-lines li {
+  padding: 0.55rem 0;
+}
+.studio-error,
+.studio [role="alert"] {
+  color: #8d342e;
+}
+.studio-notice {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  z-index: 30;
+  max-width: calc(100% - 2rem);
+  color: white;
+  background: #183646;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  box-shadow: var(--shade);
+  animation: studio-appear 0.18s ease both;
+}
+.studio-main .studio-notice button {
+  margin-left: 0.6rem;
+}
+@media (max-width: 760px) {
+  .studio,
+  .studio[data-collapsed="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-sidebar {
+    padding: 0.75rem;
+  }
+  .studio-sidebar nav {
+    display: flex;
+    overflow: auto;
+    gap: 0.6rem;
+  }
+  .studio-nav-group {
+    margin-block: 0.4rem;
+  }
+  .studio-nav-group button {
+    white-space: nowrap;
+  }
+  .studio[data-collapsed="true"] .studio-sidebar nav {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  .studio-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio *,
+  .studio *::before,
+  .studio *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
