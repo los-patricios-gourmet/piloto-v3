@@ -75,7 +75,12 @@ export function Grid<T>({
               {filtered.slice(current * 8, current * 8 + 8).map((item) => (
                 <tr key={identity(item)}>
                   {columns.map(({ title, cell }) => (
-                    <td key={title}>{cell(item)}</td>
+                    <td key={title}>
+                      <span className="studio-mobile-label" aria-hidden="true">
+                        {title}
+                      </span>
+                      <div>{cell(item)}</div>
+                    </td>
                   ))}
                 </tr>
               ))}

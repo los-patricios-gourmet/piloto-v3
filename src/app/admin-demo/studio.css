@@ -376,6 +376,9 @@
 .studio-main .studio-notice button {
   margin-left: 0.6rem;
 }
+.studio-mobile-label {
+  display: none;
+}
 @media (max-width: 760px) {
   .studio,
   .studio[data-collapsed="true"] {
@@ -385,15 +388,52 @@
     padding: 0.75rem;
   }
   .studio-sidebar nav {
-    display: flex;
-    overflow: auto;
-    gap: 0.6rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 0.45rem;
   }
   .studio-nav-group {
-    margin-block: 0.4rem;
+    margin-block: 0.3rem;
   }
   .studio-nav-group button {
-    white-space: nowrap;
+    min-height: 42px;
+  }
+  .studio-scroll table,
+  .studio-scroll tbody,
+  .studio-scroll tr {
+    display: block;
+  }
+  .studio-scroll thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(100%);
+  }
+  .studio-scroll tr {
+    border-top: 1px solid var(--studio-border);
+    padding: 0.4rem 0;
+  }
+  .studio-scroll td {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 0.5rem;
+    border: 0;
+    padding: 0.32rem 0.85rem;
+  }
+  .studio-scroll td > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .studio-mobile-label {
+    display: inline;
+    color: #52635e;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .studio-product {
+    min-width: 0;
   }
   .studio[data-collapsed="true"] .studio-sidebar nav {
     display: none;
