@@ -63,14 +63,19 @@ if (process.argv.includes("--data")) {
   );
 }
 
-const destination = "public/client-local";
+const destination = "../client-references/optimized-v31-local";
 fs.mkdirSync(destination, { recursive: true });
 for (const file of fs.readdirSync(path.join(source, "assets"))) {
   if (!/\.(jpg|png|webp)$/i.test(file)) continue;
   const image = sharp(path.join(source, "assets", file)).rotate();
   const stem = path.parse(file).name;
   await image
-    .resize({ width: 1500, withoutEnlargement: true })
+    .resize({
+      width: 1500,
+      height: 1700,
+      withoutEnlargement: true,
+      fit: "inside",
+    })
     .webp({ quality: 82 })
     .toFile(path.join(destination, `${stem}.webp`));
   if (!stem.startsWith("logo-"))
