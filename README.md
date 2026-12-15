@@ -1,8 +1,6 @@
-# Los Patricios Gourmet · Piloto V3
+# Los Patricios Gourmet · Piloto V3.2
 
-La rama `fixes` contiene la V3.1. Consulta [auditoría y entrega](docs/AUDITORIA-V3.1.md) y [trazabilidad](docs/TRAZABILIDAD-V3.1.md).
-
-Frontend gastronómico multimercado para Perú y Chile. Incluye catálogo, fichas, recetas, asesor de porciones, carrito, checkout de demostración e información corporativa. Los precios de Chile provienen del material comercial aportado y su vigencia debe confirmarse. En Perú se muestran opciones de consulta.
+La rama `fixes` contiene la V3.2 del frontend de tienda y administración para Perú y Chile. Los precios chilenos provienen del material suministrado y están sujetos a confirmación. Los importes peruanos se conservan como cotización hasta que se definan.
 
 ## Ejecutar
 
@@ -11,16 +9,16 @@ npm ci
 npm run dev
 ```
 
-Abre http://localhost:3000. Para revisar con las fotografías de la clienta, desde este proyecto:
+Abre `http://localhost:3000` o el puerto que indique Next. La administración está en `/admin-demo`. Los cambios demostrativos se guardan por mercado en el navegador.
 
-```powershell
-node scripts/import-reference.mjs
-$env:LP_LOCAL_PHOTOS = "1"
-npm run dev
-```
+Para revisar la exportación estática, ejecuta `npm run build` y luego `node serve.mjs`. El servidor usa el puerto 4173 por defecto. Las pruebas usan Chrome instalado. Con `LPG_TEST_EXPORT=1`, Playwright comprueba el export ya construido.
 
-El script utiliza la carpeta extraída en el directorio padre y crea derivados WebP locales. Los originales permanecen en su ubicación. Para probar el resultado de producción usa `npm run build` y `node serve.mjs`. Consulta [arquitectura y trazabilidad](docs/V3.md) y [recursos visuales](ASSETS.md).
+Las fotografías aprobadas se cargan desde el manifiesto de recursos. `node scripts/import-reference.mjs` genera derivados para revisión interna fuera de la raíz pública.
 
-Para publicar, usa un checkout limpio desde GitHub. Si generaste las fotos locales, Next.js puede copiarlas al `out/` de tu computadora aunque ninguna página de la compilación las referencie. Ese directorio es solo para revisión local.
+## Documentación
 
-`npm test` usa Chrome instalado. `npm run typecheck` y `npm run format:check` verifican tipos y formato. La integración con GitHub y Vercel debe hacerse en un proyecto independiente con acceso controlado.
+- [Auditoría V3.2](docs/AUDITORIA-V3.2.md)
+- [Trazabilidad V3.2](docs/TRAZABILIDAD-V3.2.md)
+- [Arquitectura administrativa](docs/ADMIN-ARCHITECTURE.md)
+- [Recursos visuales](ASSETS.md)
+- [Auditoría V3.1](docs/AUDITORIA-V3.1.md)

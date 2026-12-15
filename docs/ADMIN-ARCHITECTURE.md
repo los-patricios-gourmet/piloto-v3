@@ -1,0 +1,21 @@
+# Administración de Los Patricios Gourmet
+
+La tienda y el panel leen el mismo estado tipado por mercado. El catálogo inicial sale de `client-content.json` mediante `commerce.ts`. `demo.ts` adapta ese contenido al modelo editable sin copiar precios ni inventario de V2. El panel reutiliza de V2 la separación por mercado, resumen, inventario por presentación, operaciones de existencias, pedidos y entrega a domicilio.
+
+| Modelo                  | Identidad y responsabilidades                                                                                                                                                                          |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Mercado                 | `pe` usa PEN y `cl` usa CLP. Los indicadores monetarios se calculan dentro del mercado seleccionado.                                                                                                   |
+| Producto y categoría    | Identificador por mercado. El producto apunta a una categoría estable. Desactivar la categoría o el producto oculta su oferta sin borrar historial.                                                    |
+| Presentación            | Identificador estable dentro del producto. Guarda moneda implícita por mercado, unidad, peso, precio nullable, visibilidad e imagen. Cero es un importe válido.                                        |
+| Fotografía              | Identificador del recurso, procedencia, autorización y asociaciones. Los encuadres se guardan por mercado, recurso y contexto. El catálogo mantiene un marco común.                                    |
+| Inventario y movimiento | Clave producto/presentación. El saldo inicial es desconocido. Cada movimiento local guarda fecha, motivo y saldo resultante. Cero expresa agotamiento.                                                 |
+| Pedido y cotización     | Identidad demo, estado con historial, entrega y observaciones. Cada línea conserva el nombre, presentación, unidad, cantidad y precio del momento. La cotización admite un importe negociado separado. |
+| Cliente                 | Contacto ficticio de la demostración, enlazado a pedidos y cotizaciones del mercado. Los datos escritos para preparar un mensaje externo no se guardan en el panel.                                    |
+| Receta                  | Identificador por mercado, publicación, ingredientes, pasos, porciones, fotografía y productos asociados.                                                                                              |
+| Configuración           | Contacto comercial, composición del carrusel, destacados, recetas e imágenes editoriales por mercado.                                                                                                  |
+
+`DemoRepository` es el límite de persistencia. El adaptador actual usa una clave versionada en `localStorage` y el proveedor escucha cambios de otras pestañas. Las mutaciones se aplican sobre la última versión leída. Este modelo es local al navegador y no ofrece transacciones concurrentes entre dispositivos ni garantías de una base de datos. Al incorporar una API, sustituir el adaptador por operaciones asíncronas, validar permisos y relaciones del lado servidor y añadir control de concurrencia e idempotencia a las mutaciones. La autorización de publicar recursos se completa por separado.
+
+Las páginas iniciales conservan sus enlaces canónicos. Los productos y recetas creados en la demostración usan `/producto/demo?item=…` y `/recetas/demo?item=…` dentro de cada país. Ambas plantillas se generan en el build y leen la selección local después de hidratar. El contenido nuevo está disponible en otro navegador solo si se replica su estado de demostración. Una ficha desactivada ofrece regreso al catálogo. Las líneas desactivadas, agotadas o incompatibles con su presentación quedan señaladas y excluidas de los totales hasta corregirse o quitarse.
+
+Guía técnica de exportación y rutas del framework. [Next.js static export](https://nextjs.org/docs/app/guides/static-exports).
