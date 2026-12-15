@@ -1,1 +1,518 @@
-[]
+[
+  {
+    "id": "abridor-dorado-uraqi",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "5af011e6d711b0ee5f89d5db3d907f8692193699d3cfe3bafcdf4eaa2245ed6e",
+    "src": "/approved-media/abridor-dorado-uraqi.webp",
+    "small": "/approved-media/abridor-dorado-uraqi-sm.webp",
+    "smallWidth": 640,
+    "width": 850,
+    "height": 737,
+    "contexts": ["admin", "editorial", "product"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["biblioteca:galeria-y-editorial"]
+  },
+  {
+    "id": "angus",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "b8dcd62a7ee23a877a6e6ad4719e026bd7eb0eb197d4ccd9667c305ce72d381b",
+    "src": "/approved-media/angus.webp",
+    "small": "/approved-media/angus-sm.webp",
+    "smallWidth": 640,
+    "width": 1001,
+    "height": 1570,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:angus"]
+  },
+  {
+    "id": "caviar-lata",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "c5f470c7b0c0a1578d070267602f365a4914242d806e87057335a49758594d29",
+    "src": "/approved-media/caviar-lata.webp",
+    "small": "/approved-media/caviar-lata-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 998,
+    "contexts": [
+      "admin",
+      "catalog",
+      "home",
+      "product",
+      "hero",
+      "recipe",
+      "editorial",
+      "corporate"
+    ],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": [
+      "producto:caviar",
+      "receta:caviar-blinis",
+      "hero:Chile:caviar",
+      "historia:y-editorial"
+    ]
+  },
+  {
+    "id": "caviar-perlas",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "9d41aebfb223267e30f155a480aa0fe11572cebc32c6ee48e1e777e56d1d3d06",
+    "src": "/approved-media/caviar-perlas.webp",
+    "small": "/approved-media/caviar-perlas-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 910,
+    "contexts": ["admin", "editorial", "product"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["biblioteca:galeria-y-editorial"]
+  },
+  {
+    "id": "caviar",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "fcead64070478c0258a40183990100ebf59aa97994bb38b7f83acc95d04efe69",
+    "src": "/approved-media/caviar.webp",
+    "small": "/approved-media/caviar-sm.webp",
+    "smallWidth": 640,
+    "width": 1109,
+    "height": 1284,
+    "contexts": ["admin", "editorial", "product"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["biblioteca:galeria-y-editorial"]
+  },
+  {
+    "id": "chica-caviar",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "00dffdf2296137a2635b33ba6376b1f29f15f18f247b9a343b5a98d9fa696eba",
+    "src": "/approved-media/chica-caviar.webp",
+    "small": "/approved-media/chica-caviar-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 573,
+    "contexts": ["admin", "hero"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["hero:Perú:caviar"]
+  },
+  {
+    "id": "confit-mesa",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "ef61edd1c937f3f7ebaff35d3d71b2d05e800d57b2a09f5366f637b2686b37f3",
+    "src": "/approved-media/confit-mesa.webp",
+    "small": "/approved-media/confit-mesa-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 998,
+    "contexts": ["admin", "editorial", "product"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["biblioteca:galeria-y-editorial"]
+  },
+  {
+    "id": "confit-plato",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "ae4fc4f3c77e73553293c0537b6de991d9d3c33749f900d3d26c9176ee55f760",
+    "src": "/approved-media/confit-plato.webp",
+    "small": "/approved-media/confit-plato-sm.webp",
+    "smallWidth": 640,
+    "width": 1133,
+    "height": 1700,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:confit", "hero:Chile:confit"]
+  },
+  {
+    "id": "confit",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "bdeae60ed608e39c76b2324e72f31f90206eb52f2f1abadf37ea4f0e4fb98266",
+    "src": "/approved-media/confit.webp",
+    "small": "/approved-media/confit-sm.webp",
+    "smallWidth": 640,
+    "width": 1200,
+    "height": 1389,
+    "contexts": ["admin", "editorial", "product"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["biblioteca:galeria-y-editorial"]
+  },
+  {
+    "id": "cucharitas-nacar",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "4dec0f65924f6d6d7a4e429c4c4f47be195f02727e154bdb2862b8f9962b6c1d",
+    "src": "/approved-media/cucharitas-nacar.webp",
+    "small": "/approved-media/cucharitas-nacar-sm.webp",
+    "smallWidth": 640,
+    "width": 1200,
+    "height": 617,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:accesorios-caviar"]
+  },
+  {
+    "id": "foie-entero",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "869f2604cedb12e4c70052036c8cece30f4372e83b6dbd7ec0eaf1dd1025a147",
+    "src": "/approved-media/foie-entero.webp",
+    "small": "/approved-media/foie-entero-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 829,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 57
+    },
+    "associations": ["producto:foie"]
+  },
+  {
+    "id": "foie",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "e41dc19e19c75084d395246f899f2879772a57be4188a628c1747c64e49cd653",
+    "src": "/approved-media/foie.webp",
+    "small": "/approved-media/foie-sm.webp",
+    "smallWidth": 640,
+    "width": 1200,
+    "height": 1389,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:escalopas"]
+  },
+  {
+    "id": "magret-dorado",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "7d8f3f7e366f509b922cb6f2ade7d01fbb1fbfb898bfe03d4878714a2b66f8e6",
+    "src": "/approved-media/magret-dorado.webp",
+    "small": "/approved-media/magret-dorado-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 1000,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:ahumado", "hero:Chile:ahumado"]
+  },
+  {
+    "id": "magret-plato",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "c5f6973663cd445f8c72ef270d98e5be1bfcae0ee2967a3e3a7543d690c4e808",
+    "src": "/approved-media/magret-plato.webp",
+    "small": "/approved-media/magret-plato-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 1000,
+    "contexts": ["admin", "recipe"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["receta:magret-frutos"]
+  },
+  {
+    "id": "magret",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "0c8a53a1b047f430dfbe851ba4878285ce5d64347e2232f80847a0ae6af960fb",
+    "src": "/approved-media/magret.webp",
+    "small": "/approved-media/magret-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 1096,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 44
+    },
+    "associations": ["producto:magret"]
+  },
+  {
+    "id": "pato-entero",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "d19ba0d1b269060d5c4176f851184bf9c896a6274f48147371207fa2c0488329",
+    "src": "/approved-media/pato-entero.webp",
+    "small": "/approved-media/pato-entero-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 1000,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:pato", "hero:Chile:pato"]
+  },
+  {
+    "id": "persona-degustando",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "4aaba2c9493a547fce36a3fcec13009b3fdca4de4a87f8a2614f06447c73a75c",
+    "src": "/approved-media/persona-degustando.webp",
+    "small": "/approved-media/persona-degustando-sm.webp",
+    "smallWidth": 640,
+    "width": 928,
+    "height": 1700,
+    "contexts": ["admin", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["hero:Chile:magret"]
+  },
+  {
+    "id": "piernas-pollo",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "7ea4af86ed8604c3818a94eae3c0f3373b9fb361aa6bf7a17202778656916323",
+    "src": "/approved-media/piernas-pollo.webp",
+    "small": "/approved-media/piernas-pollo-sm.webp",
+    "smallWidth": 640,
+    "width": 1200,
+    "height": 900,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:pollo"]
+  },
+  {
+    "id": "plato",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "34c8d005ea584a2c0629ac56fb51122e4ea0a8b1d95fa7647e8841c500841f7f",
+    "src": "/approved-media/plato.webp",
+    "small": "/approved-media/plato-sm.webp",
+    "smallWidth": 640,
+    "width": 1382,
+    "height": 1600,
+    "contexts": ["admin", "editorial", "product"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["biblioteca:galeria-y-editorial"]
+  },
+  {
+    "id": "pollo",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "216641b0ebeb152dda749555ee396f25c7d5aee1252d6275ef659cb6f8b13be4",
+    "src": "/approved-media/pollo.webp",
+    "small": "/approved-media/pollo-sm.webp",
+    "smallWidth": 640,
+    "width": 1382,
+    "height": 1600,
+    "contexts": ["admin", "editorial", "product"],
+    "frame": {
+      "fit": "contain",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["biblioteca:galeria-y-editorial"]
+  },
+  {
+    "id": "torchon-mesa",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "71a86ef9a9c1310e20fadec7561aa115209d2d60bc8f84b9590e6c95c63f1be2",
+    "src": "/approved-media/torchon-mesa.webp",
+    "small": "/approved-media/torchon-mesa-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 937,
+    "contexts": ["admin", "recipe", "hero", "editorial", "corporate"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": [
+      "receta:torchon-brioche",
+      "hero:Chile:torchon",
+      "historia:y-editorial"
+    ]
+  },
+  {
+    "id": "torchon",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "71a86ef9a9c1310e20fadec7561aa115209d2d60bc8f84b9590e6c95c63f1be2",
+    "src": "/approved-media/torchon.webp",
+    "small": "/approved-media/torchon-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 937,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:torchon"]
+  },
+  {
+    "id": "trufa-congelada",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "4d8d18687d993c477d384a4c5dc0839b401835e35534a36974665112c86aaf51",
+    "src": "/approved-media/trufa-congelada.webp",
+    "small": "/approved-media/trufa-congelada-sm.webp",
+    "smallWidth": 640,
+    "width": 1170,
+    "height": 838,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:congelada", "hero:Perú:congelada"]
+  },
+  {
+    "id": "trufa-pasta",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "783da1a48675f4f3299dda0dd752ddd61797690beb1080faeb9e0be4f9bc5383",
+    "src": "/approved-media/trufa-pasta.webp",
+    "small": "/approved-media/trufa-pasta-sm.webp",
+    "smallWidth": 640,
+    "width": 1500,
+    "height": 1000,
+    "contexts": ["admin", "recipe", "hero", "editorial", "corporate"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": [
+      "receta:trufa-pasta",
+      "hero:Perú:fresca",
+      "historia:y-editorial"
+    ]
+  },
+  {
+    "id": "trufa",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "dd2363cee2c2c4c00662e5a7bbecf598d61dab86bb5c91d92e61b2cdd8fff4c3",
+    "src": "/approved-media/trufa.webp",
+    "small": "/approved-media/trufa-sm.webp",
+    "smallWidth": 640,
+    "width": 1389,
+    "height": 1036,
+    "contexts": ["admin", "catalog", "home", "product", "hero"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:fresca"]
+  },
+  {
+    "id": "wagyu",
+    "origin": "Material de la clienta · ZIP Los Patricios Gourmet",
+    "permission": "public-repository",
+    "authorizationReference": "Autorización confirmada por el responsable del proyecto para el repositorio público y Vercel, 2026-12-14",
+    "sha256": "7f7b193df4f1a898f76431ef79342e3226841cddc6d1b4ce8c71d7c0709e00fe",
+    "src": "/approved-media/wagyu.webp",
+    "small": "/approved-media/wagyu-sm.webp",
+    "smallWidth": 640,
+    "width": 1286,
+    "height": 1223,
+    "contexts": ["admin", "catalog", "home", "product", "hero", "recipe"],
+    "frame": {
+      "fit": "cover",
+      "x": 50,
+      "y": 50
+    },
+    "associations": ["producto:wagyu", "receta:wagyu-ensalada"]
+  }
+]

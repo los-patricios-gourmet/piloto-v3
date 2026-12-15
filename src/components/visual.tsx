@@ -9,6 +9,7 @@ export type Photo = {
   frame?: PhotoFrame;
   src: string | null;
   small?: string;
+  smallWidth?: number;
   sourceWidth?: number;
   illustrative: boolean;
 };
@@ -31,7 +32,9 @@ export function Visual({
 }) {
   const crop =
     frame ??
-    image.frame ??
+    (context === "product" && image.id
+      ? initialFrame(image.id, context)
+      : image.frame) ??
     (context && image.id ? initialFrame(image.id, context) : undefined);
   if (!image.src)
     return (
@@ -54,7 +57,7 @@ export function Visual({
       src={image.src}
       srcSet={
         image.small
-          ? `${image.small} 640w, ${image.src} ${image.sourceWidth ?? 1500}w`
+          ? `${image.small} ${image.smallWidth ?? 640}w, ${image.src} ${image.sourceWidth ?? 1500}w`
           : undefined
       }
       sizes={image.small ? "(max-width: 680px) 100vw, 60vw" : undefined}

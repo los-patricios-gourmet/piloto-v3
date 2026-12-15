@@ -389,19 +389,18 @@ export function ProductSelection({
           Imágenes de producto y preparación. Consulta la presentación exacta
           con el equipo comercial.
         </p>
-        {selected.image.id === "cucharitas-nacar-wikimedia" &&
-          selected.image.src && (
-            <p className="photo-note">
-              <a href="https://commons.wikimedia.org/wiki/File:Caviar_spoon_black.jpg">
-                Cucharita de nácar, THOR con recorte de Saibo
-              </a>
-              {" · "}
-              <a href="https://creativecommons.org/licenses/by/2.0/">
-                CC BY 2.0
-              </a>{" "}
-              · tamaño ajustado.
-            </p>
-          )}
+        {selected.image.id === "cucharitas-nacar" && selected.image.src && (
+          <p className="photo-note">
+            <a href="https://commons.wikimedia.org/wiki/File:Caviar_spoon_black.jpg">
+              Cucharita de nácar, THOR con recorte de Saibo
+            </a>
+            {" · "}
+            <a href="https://creativecommons.org/licenses/by/2.0/">
+              CC BY 2.0
+            </a>{" "}
+            · tamaño ajustado.
+          </p>
+        )}
       </div>
     </div>
   );

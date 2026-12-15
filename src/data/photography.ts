@@ -9,6 +9,7 @@ export type ApprovedPhoto = {
   sha256: string;
   src: string;
   small?: string;
+  smallWidth?: number;
   width: number;
   height: number;
   contexts: PhotoContext[];
@@ -16,7 +17,8 @@ export type ApprovedPhoto = {
   associations: string[];
 };
 
-export const approvedPhotos: readonly ApprovedPhoto[] = approved;
+export const approvedPhotos: readonly ApprovedPhoto[] =
+  approved as ApprovedPhoto[];
 const fallback: Record<string, string> = {
   "caviar-lata": "caviar",
   "chica-caviar": "caviar",
@@ -35,6 +37,7 @@ export function photo(id: string) {
       id,
       src: asset.src,
       small: asset.small,
+      smallWidth: asset.smallWidth,
       sourceWidth: asset.width,
       illustrative: false,
       frame: asset.frame,
