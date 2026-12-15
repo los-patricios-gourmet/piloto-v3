@@ -61,7 +61,7 @@ test("Home, contexto del asesor y movimiento por capítulos", async ({
     ["collection", ".item-photo", "plate-lift"],
     ["planner", ".planner-result", "plate-place"],
     ["recipe", ".recipe-cover", "plate-open"],
-    ["story", "h2 span", "title-in"],
+    ["story", "h2 span", "story-reveal"],
   ]) {
     const section = page.locator('[data-chapter="' + chapter + '"]');
     await section.scrollIntoViewIfNeeded();

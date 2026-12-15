@@ -10,9 +10,13 @@ export default defineConfig({
   },
   webServer: {
     command:
-      "node node_modules/next/dist/bin/next dev --webpack --hostname 127.0.0.1 --port " +
-      port,
+      process.env.LPG_TEST_EXPORT === "1"
+        ? "node serve.mjs"
+        : "node node_modules/next/dist/bin/next dev --webpack --hostname 127.0.0.1 --port " +
+          port,
     url: baseURL,
+    env: { LPG_TEST_PORT: port },
+    reuseExistingServer: process.env.LPG_TEST_REUSE === "1",
     timeout: 90000,
   },
   workers: 1,
