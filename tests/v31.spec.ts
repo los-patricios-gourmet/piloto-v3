@@ -91,12 +91,27 @@ test("Home, contexto del asesor y movimiento por capítulos", async ({
 });
 test("Cambio de mercado conserva destinos válidos", async ({ page }) => {
   await page.goto("/cl/producto/caviar/");
-  await page.getByRole("link", { name: "Cambiar a Perú" }).click();
+  await page
+    .getByRole("switch", { name: "Mercado Chile", checked: true })
+    .click();
   await expect(page).toHaveURL(/\/pe\/producto\/caviar/);
+  const peru = page.getByRole("switch", {
+    name: "Mercado Chile",
+    checked: false,
+  });
+  await expect(peru).toHaveAccessibleDescription(
+    "Comprando en Perú. Cambiar a Chile.",
+  );
+  await peru.press("Space");
+  await expect(page).toHaveURL(/\/cl\/producto\/caviar/);
   await page.goto("/cl/producto/magret/");
-  await page.getByRole("link", { name: "Cambiar a Perú" }).click();
+  await page
+    .getByRole("switch", { name: "Mercado Chile", checked: true })
+    .click();
   await expect(page).toHaveURL(/\/pe\/catalogo/);
   await page.goto("/cl/recetas/magret-frutos/");
-  await page.getByRole("link", { name: "Cambiar a Perú" }).click();
+  await page
+    .getByRole("switch", { name: "Mercado Chile", checked: true })
+    .click();
   await expect(page).toHaveURL(/\/pe\/recetas\/$/);
 });

@@ -181,7 +181,7 @@ export function LiveStory({ market }: { market: Market }) {
         <section className="story-contact" id="contacto">
           <h2>Contacto · {marketNames[market]}</h2>
           <p>
-            Ana Begoña Lastra Vega · Gerenta general
+            Ana Begoña Lastra Vega · Gerente general
             <br />
             Andina Gourmet SpA | Los Patricios Gourmet
           </p>

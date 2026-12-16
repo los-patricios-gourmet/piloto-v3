@@ -71,10 +71,25 @@ export function Navigation({ market, logo }: { market: Market; logo: string }) {
         ))}
       </nav>
       <div className="header-actions">
-        <Link href={next} aria-label={`Cambiar a ${marketNames[other]}`}>
-          {marketNames[market]} <span aria-hidden="true">→</span>{" "}
-          {marketNames[other]}
+        <Link
+          className="market-switch"
+          href={next}
+          role="switch"
+          aria-label="Mercado Chile"
+          aria-checked={market === "cl"}
+          aria-describedby="market-switch-description"
+          onKeyDown={(event) => {
+            if (event.key !== " ") return;
+            event.preventDefault();
+            if (!event.repeat) event.currentTarget.click();
+          }}
+        >
+          <span aria-hidden="true">Perú</span>
+          <span aria-hidden="true">Chile</span>
         </Link>
+        <span className="sr-only" id="market-switch-description">
+          Comprando en {marketNames[market]}. Cambiar a {marketNames[other]}.
+        </span>
         <button
           className="cart-action"
           aria-label={`Carrito, ${count} selecciones`}

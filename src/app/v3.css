@@ -605,8 +605,16 @@ textarea {
   gap: 2rem;
   padding-bottom: var(--space);
 }
+.recipe-content ul {
+  list-style: disc outside;
+}
+.recipe-content ol {
+  list-style: decimal outside;
+}
 .recipe-content ul,
-.recipe-content ol,
+.recipe-content ol {
+  padding-inline-start: 1.6rem;
+}
 .flow-form ul {
   padding-left: 1.25rem;
 }
